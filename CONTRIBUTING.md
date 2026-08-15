@@ -42,7 +42,7 @@ Fast inner loop while editing:
 ## Adding or updating a skill
 
 1. Create `skills/<name>/SKILL.md` with valid [agentskills.io](https://agentskills.io/specification) frontmatter (`name` must match directory).
-2. Write **useful** instructions — not just a script table. Include when-to-use, gotchas, recipes, parameter tuning, and troubleshooting.
+2. Write **useful** instructions — not just a script table. Include when-to-use, gotchas, recipes, parameter tuning, and troubleshooting. Recipe commands must use `<skill_directory>/scripts/...` (absolute path to the skill folder that contains `SKILL.md`); do not assume cwd is the skill directory or the repo root.
 3. Add scripts under `skills/<name>/scripts/`:
    - Python 3.11+ with PEP 723 inline dependencies
    - Real argparse flags (`--input`, `--output`, etc.) — no `--args JSON` blobs

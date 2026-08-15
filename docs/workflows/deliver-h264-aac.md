@@ -6,12 +6,10 @@ Probe first, then transcode for delivery.
 
 ```bash
 # 1. Inspect source
-cd skills/inspect
-uv run scripts/describe.py --input /path/to/master.mov
+uv run <inspect_skill_directory>/scripts/describe.py --input /path/to/master.mov
 
 # 2. Transcode (use output from inspect to confirm duration/codecs)
-cd ../video-transformation
-uv run scripts/transcode.py \
+uv run <video-transformation_skill_directory>/scripts/transcode.py \
   --input /path/to/master.mov \
   --codec libx264 \
   --bitrate 5M \
@@ -28,9 +26,8 @@ uv run scripts/transcode.py \
 
 ```bash
 # 3. Re-probe the deliverable (require H.264 + AAC; duration ≈ source)
-cd ../inspect
-uv run scripts/describe.py --input /path/to/deliverable.mp4
-uv run scripts/compare.py --input-a /path/to/master.mov --input-b /path/to/deliverable.mp4
+uv run <inspect_skill_directory>/scripts/describe.py --input /path/to/deliverable.mp4
+uv run <inspect_skill_directory>/scripts/compare.py --input-a /path/to/master.mov --input-b /path/to/deliverable.mp4
 ```
 
 Do not present the file as delivered until `ok: true`, the output exists, and codecs/duration match the request.

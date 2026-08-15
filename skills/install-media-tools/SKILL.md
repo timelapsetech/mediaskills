@@ -50,14 +50,24 @@ Paths resolve from the repo root even when you `cd` into a skill folder. Overrid
 - **Tesseract language packs** — default install is English only. For other OCR languages: `brew install tesseract-lang` (macOS) or `apt install tesseract-ocr-<lang>` (Debian).
 - **ffmpeg builds vary** — Homebrew and distro packages include most codecs; static builds from third parties may lack libx264. Prefer official package managers for dev/CI.
 - **yt-dlp updates frequently** — `brew upgrade yt-dlp` or `pip install -U yt-dlp` if downloads fail due to site changes.
-- **uv is optional for bash scripts** — only needed to run Python skills (`uv run scripts/...`).
+- **uv is optional for bash scripts** — only needed to run Python skills (`uv run <skill_directory>/scripts/...`).
+
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace (`skills/install-media-tools/...` is only valid inside this git checkout). Stay in the workspace and pass the absolute script path to `bash`:
+
+```bash
+bash <skill_directory>/scripts/doctor.sh
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing a relative path.
 
 ## Recipes
 
 ### Check what's installed
 
 ```bash
-bash skills/install-media-tools/scripts/doctor.sh
+bash <skill_directory>/scripts/doctor.sh
 ```
 
 Example (partial install):
@@ -71,7 +81,7 @@ When `healthy` is `false`, run install or install missing packages manually.
 ### Install via script (macOS or Debian/Ubuntu)
 
 ```bash
-bash skills/install-media-tools/scripts/install.sh
+bash <skill_directory>/scripts/install.sh
 ```
 
 - **macOS** — uses Homebrew: `brew install ffmpeg imagemagick exiftool tesseract yt-dlp uv`
@@ -82,15 +92,15 @@ Re-run `doctor.sh` after install to confirm.
 ### List detected tools only
 
 ```bash
-bash skills/install-media-tools/scripts/detect-tools.sh
+bash <skill_directory>/scripts/detect-tools.sh
 ```
 
 ### Resolve a binary path
 
 ```bash
-bash skills/install-media-tools/scripts/which.sh --tool ffmpeg
+bash <skill_directory>/scripts/which.sh --tool ffmpeg
 # or
-bash skills/install-media-tools/scripts/which.sh --args '{"tool": "ffmpeg"}'
+bash <skill_directory>/scripts/which.sh --args '{"tool": "ffmpeg"}'
 ```
 
 ## Manual install (by platform)

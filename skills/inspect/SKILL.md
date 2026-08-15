@@ -26,12 +26,22 @@ Read-only media inspection. Use this skill when you need **metadata without chan
 - **Corrupt or partial files** — `moov atom not found` means an incomplete MP4 (common with interrupted downloads). Re-download or remux; probing cannot recover metadata.
 - **Image "video" streams** — some still formats appear as a single-frame video stream; duration may be `N/A` or `0.04` seconds.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/describe.py --input "<path-to-media>"
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Quick metadata check
 
 ```bash
-uv run scripts/describe.py --input /path/to/clip.mp4
+uv run <skill_directory>/scripts/describe.py --input /path/to/clip.mp4
 ```
 
 Example result:
@@ -43,7 +53,7 @@ Example result:
 ### Full structured probe (for programmatic use)
 
 ```bash
-uv run scripts/probe.py --input /path/to/clip.mp4
+uv run <skill_directory>/scripts/probe.py --input /path/to/clip.mp4
 ```
 
 Returns complete ffprobe JSON in `data` — all streams, tags, bit rates.
@@ -51,7 +61,7 @@ Returns complete ffprobe JSON in `data` — all streams, tags, bit rates.
 ### Compare before/after a transcode
 
 ```bash
-uv run scripts/compare.py --input-a original.mp4 --input-b transcoded.mp4
+uv run <skill_directory>/scripts/compare.py --input-a original.mp4 --input-b transcoded.mp4
 ```
 
 Check `data.a` vs `data.b` for duration drift, resolution change, or size reduction.
@@ -59,7 +69,7 @@ Check `data.a` vs `data.b` for duration drift, resolution change, or size reduct
 ### Batch inventory a folder
 
 ```bash
-uv run scripts/batch_probe.py --paths clip1.mp4 clip2.mp4 clip3.wav
+uv run <skill_directory>/scripts/batch_probe.py --paths clip1.mp4 clip2.mp4 clip3.wav
 ```
 
 Use `data.rows` for a table. Rows with `error` indicate unreadable paths.
@@ -67,7 +77,7 @@ Use `data.rows` for a table. Rows with `error` indicate unreadable paths.
 ### Answer a specific question (agent workflow)
 
 ```bash
-uv run scripts/ask.py --input clip.mp4 --question "Does this file have an audio track?"
+uv run <skill_directory>/scripts/ask.py --input clip.mp4 --question "Does this file have an audio track?"
 ```
 
 Returns full probe JSON plus your question — the agent reads `data.probe.streams` and answers.

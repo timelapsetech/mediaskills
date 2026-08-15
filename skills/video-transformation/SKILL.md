@@ -46,12 +46,22 @@ Transcoding and editorial trims share the same toolchain — probe first, then p
 - **Transcode codec strings** — pass `codec` and `bitrate` separately (`--codec libx264 --bitrate 1M`). The script normalizes common agent mistakes like `h264@1M`.
 - **Transcode vs replace audio** — `transcode.py` re-encodes streams from a single input. Use `replace_audio.py` when audio comes from a separate file.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/trim.py --input "<path-to-media>" --start 5 --end 12.5
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Trim a section
 
 ```bash
-uv run scripts/trim.py --input /path/to/clip.mp4 --start 5 --end 12.5
+uv run <skill_directory>/scripts/trim.py --input /path/to/clip.mp4 --start 5 --end 12.5
 ```
 
 Use `output_path` from the JSON result for the next step.
@@ -63,14 +73,14 @@ Use `output_path` from the JSON result for the next step.
 3. Report the concat `output_path` from the result.
 
 ```bash
-uv run scripts/trim_multi.py --input clip.mp4 --segment 0:3 --segment 5:8
-uv run scripts/concat.py --paths .mediaskills/generated/clip_segment_0.mp4 .mediaskills/generated/clip_segment_1.mp4
+uv run <skill_directory>/scripts/trim_multi.py --input clip.mp4 --segment 0:3 --segment 5:8
+uv run <skill_directory>/scripts/concat.py --paths .mediaskills/generated/clip_segment_0.mp4 .mediaskills/generated/clip_segment_1.mp4
 ```
 
 ### Transcode for delivery
 
 ```bash
-uv run scripts/transcode.py --input master.mov --codec libx264 --bitrate 5M --output deliverable.mp4
+uv run <skill_directory>/scripts/transcode.py --input master.mov --codec libx264 --bitrate 5M --output deliverable.mp4
 ```
 
 ### Replace audio track
@@ -78,7 +88,7 @@ uv run scripts/transcode.py --input master.mov --codec libx264 --bitrate 5M --ou
 When video and audio live in different files (e.g. after audio normalization):
 
 ```bash
-uv run scripts/replace_audio.py --input video.mp4 --audio normalized.wav --copy-video
+uv run <skill_directory>/scripts/replace_audio.py --input video.mp4 --audio normalized.wav --copy-video
 ```
 
 Do **not** use `transcode.py` for external audio — it only re-encodes a single file's streams.
@@ -91,7 +101,7 @@ Do **not** use `transcode.py` for external audio — it only re-encodes a single
 ### Low-res proxy for review
 
 ```bash
-uv run scripts/proxy.py --input master.mp4
+uv run <skill_directory>/scripts/proxy.py --input master.mp4
 ```
 
 640px wide, ultrafast x264, CRF 28.

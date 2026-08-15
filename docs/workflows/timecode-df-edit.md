@@ -6,23 +6,20 @@ Convert timecode to seconds for ffmpeg trim points.
 
 ```bash
 # 1. Detect format if unknown
-cd skills/timecode
-uv run scripts/detect_format.py --timecode 01:00:00;00 --fps 29.97
+uv run <timecode_skill_directory>/scripts/detect_format.py --timecode 01:00:00;00 --fps 29.97
 
 # 2. Convert in/out points to seconds (wall-clock for ffmpeg -ss)
-uv run scripts/to_seconds.py --timecode 00:10:00;00 --fps 29.97
-uv run scripts/to_seconds.py --timecode 00:12:30;00 --fps 29.97
+uv run <timecode_skill_directory>/scripts/to_seconds.py --timecode 00:10:00;00 --fps 29.97
+uv run <timecode_skill_directory>/scripts/to_seconds.py --timecode 00:12:30;00 --fps 29.97
 
 # 3. Trim using seconds_realtime from JSON
-cd ../video-transformation
-uv run scripts/trim.py --input clip.mov --start <in_seconds> --end <out_seconds>
+uv run <video-transformation_skill_directory>/scripts/trim.py --input clip.mov --start <in_seconds> --end <out_seconds>
 ```
 
 ## Cross-fps sequence
 
 ```bash
-cd skills/timecode
-uv run scripts/convert.py \
+uv run <timecode_skill_directory>/scripts/convert.py \
   --timecode 00:10:00:00 \
   --from-fps 24 \
   --to-fps 29.97
@@ -31,7 +28,7 @@ uv run scripts/convert.py \
 ## DF ↔ NDF
 
 ```bash
-uv run scripts/convert_df.py \
+uv run <timecode_skill_directory>/scripts/convert_df.py \
   --timecode 01:00:00;00 \
   --fps 29.97 \
   --to non-drop-frame
@@ -42,8 +39,8 @@ uv run scripts/convert_df.py \
 Many `.mov` masters start at e.g. `00:58:40;00` with episode at `01:00:00;00`:
 
 ```bash
-uv run scripts/extract.py --input master.mov
-uv run scripts/calculate.py --timecode 00:58:40;00 --op add --offset-seconds 80.013 --fps 30000/1001
+uv run <timecode_skill_directory>/scripts/extract.py --input master.mov
+uv run <timecode_skill_directory>/scripts/calculate.py --timecode 00:58:40;00 --op add --offset-seconds 80.013 --fps 30000/1001
 ```
 
 For labeled segment tables with embedded TC, use **program-master** `label_segments.py` + `compile.py`.
@@ -58,8 +55,7 @@ For labeled segment tables with embedded TC, use **program-master** `label_segme
 
 ```bash
 # 4. Confirm trim duration ≈ (end − start) from to_seconds
-cd ../inspect
-uv run scripts/describe.py --input <trimmed_output>
+uv run <inspect_skill_directory>/scripts/describe.py --input <trimmed_output>
 ```
 
 Assert `data.duration` ≈ (`out_seconds` − `in_seconds`) within ~0.15s (container rounding). Re-run trim if not.

@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.4] - 2026-08-15
+
+### Changed
+
+- Skill docs, agent routing, and workflows tell agents to invoke scripts by **absolute skill directory** (`uv run <skill_directory>/scripts/...`) instead of `cd` + relative `scripts/` paths — helps harnesses that do not run with the skill folder as cwd
+- Install pins and marketing/site catalog updated to `@v0.1.4`
+
 ## [0.1.3] - 2026-07-16
 
 ### Added
@@ -63,6 +70,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning foll
 - Agent routing: `AGENTS.md`, `docs/workflows/`, `docs/SCRIPT_CONTRACT.md`
 - Local validation: `scripts/check.sh`, `scripts/smoke.sh`, `scripts/smoke_help.py`
 
+[0.1.4]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.4
 [0.1.3]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.3
 [0.1.2]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.2
 [0.1.1]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.1

@@ -28,6 +28,16 @@ Before analyzing frames or publishing a report, read:
 - Require an image-capable agent for final transcription and visual QC. If image viewing is unavailable, stop after the candidate scan and state that the result is not publication-ready.
 - Write outputs beneath `$MEDIASKILLS_DATA_DIR/generated/` when set, otherwise `.mediaskills/generated/` in the current workspace.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/scan_caption_band.py --input "<path-to-media>" --interval 0.5
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Workflow
 
 ### 1. Establish source timing and scope
@@ -43,7 +53,7 @@ Do not assume the full file is one program pass. Do not infer forced narrative f
 Scan the subtitle band at 2 fps (`--interval 0.5`) over every pass that may contain burned-in dialogue. Use the bottom 30.56% of the picture by default; adjust after viewing representative frames.
 
 ```bash
-uv run scripts/scan_caption_band.py \
+uv run <skill_directory>/scripts/scan_caption_band.py \
   --input /path/to/master.mp4 \
   --start 80 --end 793 \
   --interval 0.5
@@ -64,7 +74,7 @@ Write the seed JSON described in [references/formats.md](references/formats.md).
 ### 4. Refine every cue to source frames
 
 ```bash
-uv run scripts/refine_boundaries.py \
+uv run <skill_directory>/scripts/refine_boundaries.py \
   --input /path/to/master.mp4 \
   --seed /path/to/forced_narrative_seed.json
 ```
@@ -76,7 +86,7 @@ Treat low-confidence, very short, OCR-thin, or transition-adjacent cues as manda
 ### 5. Build the four report artifacts
 
 ```bash
-uv run scripts/build_report.py \
+uv run <skill_directory>/scripts/build_report.py \
   --refined /path/to/forced_narrative_refined.json \
   --overrides /path/to/forced_narrative_overrides.json
 ```
@@ -90,7 +100,7 @@ When the master contains a verified, frame-aligned textless duplicate, compare e
 Determine the texted-to-textless frame offset separately for every act or snap-in region. Then run:
 
 ```bash
-uv run scripts/audit_completeness.py \
+uv run <skill_directory>/scripts/audit_completeness.py \
   --input /path/to/master.mp4 \
   --report /path/to/forced_narrative_report.json \
   --region 1925,11313,36019 \
@@ -108,7 +118,7 @@ If no verified textless duplicate exists, state that this backstop was unavailab
 ### 7. Validate before delivery
 
 ```bash
-uv run scripts/validate_report.py \
+uv run <skill_directory>/scripts/validate_report.py \
   --report /path/to/video_forced_narrative_report.json \
   --input /path/to/master.mp4 \
   --completeness-audit /path/to/completeness_audit_reviewed.json
@@ -125,7 +135,7 @@ Never label OCR output as exact until every cue has passed agent transcription r
 Run the golden self-test after changing report builders, validators, or fixtures:
 
 ```bash
-uv run scripts/self_test.py --work-dir /absolute/path/forced-narrative-self-test
+uv run <skill_directory>/scripts/self_test.py --work-dir /absolute/path/forced-narrative-self-test
 ```
 
 Or from the repo root: `./scripts/smoke.sh --self-test`.

@@ -45,7 +45,11 @@ const { install } = catalog;
 
       <h2>System dependencies</h2>
       <p>Most skills need <strong>ffmpeg</strong> and <strong>ffprobe</strong>. The <code>install-media-tools</code> skill detects and installs missing binaries on macOS and Debian/Ubuntu.</p>
-      <pre class="code-block"><code>bash skills/install-media-tools/scripts/install.sh</code></pre>
+      <pre class="code-block"><code>{install.commands.install}</code></pre>
+      <p>
+        Resolve <code>&lt;skill_directory&gt;</code> from where that skill’s <code>SKILL.md</code> was loaded.
+        Stay in the workspace and pass the absolute script path — do not assume cwd is the skill folder.
+      </p>
 
       <h2>Agent routing</h2>
       <p>Point your agent at <a href={`${SITE.repo}/blob/master/AGENTS.md`}>AGENTS.md</a> or browse the <a href="/skills/">skills catalog</a> and <a href="/cookbooks/">cookbooks</a> on this site.</p>

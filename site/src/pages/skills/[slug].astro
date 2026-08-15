@@ -85,7 +85,7 @@ const skillJsonLd = {
         {skill.recipes.length > 0 && (
           <section id="recipes">
             <h2>Recipes</h2>
-            <p class="section-intro">Copy-paste command sequences agents can run via <code>uv run</code>.</p>
+            <p class="section-intro">Copy-paste command sequences agents can run via <code>uv run</code>. Replace <code>&lt;skill_directory&gt;</code> with the absolute path of this skill (the folder that contains <code>SKILL.md</code>) — do not run <code>scripts/…</code> relative to cwd.</p>
             {skill.recipes.map((recipe) => (
               <details class="accordion" id={`recipe-${recipe.id}`} open={skill.recipes.length <= 3}>
                 <summary>{recipe.title}</summary>

@@ -63,13 +63,13 @@ Default output: `<workspace>/.mediaskills/generated/` at the repo root — the d
 
 ## Invocation
 
-From a skill directory:
+Resolve the **absolute path** of the skill directory that contains `SKILL.md`. Stay in the workspace (do not `cd` into the skill folder) and pass that path to `uv run`:
 
 ```bash
-uv run scripts/probe.py --input /path/to/file.mp4
+uv run <skill_directory>/scripts/probe.py --input /path/to/file.mp4
 ```
 
-PEP 723 inline dependencies are resolved automatically by `uv run` — no separate `pip install`.
+Do not run `scripts/probe.py` relative to cwd — skills are often installed outside the git checkout, and cwd is rarely the skill folder. PEP 723 inline dependencies are resolved automatically by `uv run` — no separate `pip install`.
 
 ## Parsing guidance for agents
 
@@ -92,14 +92,14 @@ PEP 723 inline dependencies are resolved automatically by `uv run` — no separa
    - `caption.validate` before SCC / SMPTE-TT export
 4. Follow the skill's **Acceptance checks** in `SKILL.md` and [AGENTS.md](../AGENTS.md) **Always verify before deliver**.
 
-Optional CLI helper: `python scripts/verify_output.py` (path existence, optional duration bounds).
+Optional CLI helper (mediaskills git checkout): `python <mediaskills_repo>/scripts/verify_output.py` (path existence, optional duration bounds).
 
 ## Bash scripts (install-media-tools)
 
 Same JSON contract on stdout. Example:
 
 ```bash
-bash skills/install-media-tools/scripts/doctor.sh
+bash <install-media-tools_skill_directory>/scripts/doctor.sh
 ```
 
 ## Versioning

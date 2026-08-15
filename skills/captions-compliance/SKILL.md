@@ -56,48 +56,58 @@ These are **guidelines**, not legal certification. Always verify against your di
 - **Busy lower thirds** — `apply-busy-zones.py` is a heuristic flagger, not vision-based detection.
 - **Whisper accuracy** — `to-captions-pipeline.py` uses the `tiny` model by default; use larger models for accuracy at the cost of speed.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/validate.py --input captions.srt
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Check compliance rules
 
 ```bash
-uv run scripts/rules.py
+uv run <skill_directory>/scripts/rules.py
 ```
 
 ### Validate an SRT file
 
 ```bash
-uv run scripts/validate.py --input captions.srt
+uv run <skill_directory>/scripts/validate.py --input captions.srt
 ```
 
 ### Normalize whitespace and wrap long lines
 
 ```bash
-uv run scripts/format.py --input captions.srt
+uv run <skill_directory>/scripts/format.py --input captions.srt
 ```
 
 ### Export for broadcast (SCC / CEA-608)
 
 ```bash
-uv run scripts/to-scc.py --input captions.srt --output deliverable.scc
+uv run <skill_directory>/scripts/to-scc.py --input captions.srt --output deliverable.scc
 ```
 
 ### Export SMPTE-TT / TTML
 
 ```bash
-uv run scripts/to-smpte-tt.py --input captions.srt --output captions.xml
+uv run <skill_directory>/scripts/to-smpte-tt.py --input captions.srt --output captions.xml
 ```
 
 ### Flag cues that may hit lower-thirds
 
 ```bash
-uv run scripts/apply-busy-zones.py --input captions.srt
+uv run <skill_directory>/scripts/apply-busy-zones.py --input captions.srt
 ```
 
 ### Speech → SRT (full pipeline)
 
 ```bash
-uv run scripts/to-captions-pipeline.py --input clip.mp4 --model tiny
+uv run <skill_directory>/scripts/to-captions-pipeline.py --input clip.mp4 --model tiny
 ```
 
 ## Troubleshooting

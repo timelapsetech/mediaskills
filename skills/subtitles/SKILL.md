@@ -28,18 +28,28 @@ Subtitle file operations and burn-in. Use this skill when you need to **work wit
 - **No libass dependency** — burn uses Pillow text rendering with a simple bottom-centered box. Complex ASS styling (fonts, positioning, karaoke) is not supported.
 - **SRT vs VTT on shift** — output format follows input extension (`.srt` or `.vtt`). Convert first if you need a different target format.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/convert.py --input captions.srt --format vtt
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Convert SRT to WebVTT for HTML5 players
 
 ```bash
-uv run scripts/convert.py --input captions.srt --format vtt --output captions.vtt
+uv run <skill_directory>/scripts/convert.py --input captions.srt --format vtt --output captions.vtt
 ```
 
 ### Fix captions that start 1.5 seconds early
 
 ```bash
-uv run scripts/shift.py --input captions.srt --offset-seconds 1.5
+uv run <skill_directory>/scripts/shift.py --input captions.srt --offset-seconds 1.5
 ```
 
 Use negative values if captions are late relative to dialogue.
@@ -47,7 +57,7 @@ Use negative values if captions are late relative to dialogue.
 ### Extract embedded subtitles from MKV/MP4
 
 ```bash
-uv run scripts/extract.py --input movie.mkv --output extracted.srt
+uv run <skill_directory>/scripts/extract.py --input movie.mkv --output extracted.srt
 ```
 
 Fails clearly when no subtitle stream exists — fall back to `speech-captions transcribe`.
@@ -55,7 +65,7 @@ Fails clearly when no subtitle stream exists — fall back to `speech-captions t
 ### Hardcode captions for social delivery
 
 ```bash
-uv run scripts/burn.py --input clip.mp4 --subtitle captions.srt --output clip_subbed.mp4
+uv run <skill_directory>/scripts/burn.py --input clip.mp4 --subtitle captions.srt --output clip_subbed.mp4
 ```
 
 Each cue becomes a timed full-frame PNG overlay; plan for longer encodes on caption-heavy videos.

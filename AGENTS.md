@@ -3,7 +3,7 @@
 Start here when choosing a mediaskills skill. Install with:
 
 ```bash
-npx skills add timelapsetech/mediaskills@v0.1.3 --skill <name>
+npx skills add timelapsetech/mediaskills@v0.1.4 --skill <name>
 ```
 
 Machine-readable catalog: [`skills/index.json`](skills/index.json). Regenerate with `python scripts/list_ops.py --write`.
@@ -51,9 +51,20 @@ Missing ffmpeg / tools?
   └─ install-media-tools  (doctor.sh first)
 ```
 
+## Running skill scripts
+
+Skills may live under this repo (`skills/<name>/`), `.agents/skills/<name>/`, or a global skills path. Always invoke scripts by **absolute path** to the directory that contains that skill's `SKILL.md`. Do **not** `cd` into the skill folder (media `--input` paths are usually workspace-relative) and do **not** run `scripts/foo.py` against the current working directory.
+
+```bash
+uv run <skill_directory>/scripts/<name>.py --input "<workspace-or-absolute-media>"
+bash <install-media-tools_skill_directory>/scripts/doctor.sh
+```
+
+If the skill path is unknown, locate `SKILL.md` for that skill rather than guessing. Companion files (`profiles/*.json`, references) need the same absolute prefix.
+
 ## Always do first
 
-1. `bash skills/install-media-tools/scripts/doctor.sh` — confirm binaries
+1. `bash <install-media-tools_skill_directory>/scripts/doctor.sh` — confirm binaries
 2. `inspect` probe/describe — confirm duration, codecs, streams before destructive ops
 3. Read the target skill's **Do not use for** and **Acceptance checks** sections in `SKILL.md`
 
@@ -67,7 +78,7 @@ After every skill step — and again before presenting results to the user — p
 4. **Spot-check** — sample content appropriate to the skill (first/last cues, PDF pages, midpoint frames, report row coverage). Structural JSON success is not enough for OCR, ASR, or segment labeling.
 5. **On failure** — fix or escalate; never present partial or unvalidated bundles as delivery.
 
-Optional helper for path/duration gates: `python scripts/verify_output.py --from-json <envelope.json> …` (see script `--help`).
+Optional helper for path/duration gates (mediaskills git checkout): `python <mediaskills_repo>/scripts/verify_output.py --from-json <envelope.json> …` (see script `--help`).
 
 ## Chaining outputs
 

@@ -3,6 +3,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCatalog, getCookbook } from "../../lib/catalog";
 import { jsonLd } from "../../lib/seo";
 
+function stepLabel(block: string): string {
+  const numbered = block.match(/^#\s+\d+\.\s+(.+)$/m);
+  if (numbered?.[1]) return numbered[1].trim();
+  const dir = block.match(/<([a-z0-9-]+)_skill_directory>/);
+  if (dir?.[1]) return dir[1];
+  return "";
+}
+
 export function getStaticPaths() {
   const catalog = getCatalog();
   return catalog.cookbooks.map((book) => ({
@@ -54,14 +62,21 @@ const howToJsonLd = {
   <section class="section section-tight">
     <div class="container content-narrow">
       <h2>Steps</h2>
-      {book.steps.map((block, i) => (
+      <p class="section-intro">
+        Stay in the workspace. Replace each <code>&lt;skill_directory&gt;</code> with the absolute path of that skill
+        (where its <code>SKILL.md</code> lives). Do not <code>cd</code> into the skill folder.
+      </p>
+      {book.steps.map((block, i) => {
+        const label = stepLabel(block);
+        return (
         <details class="accordion" open={i === 0}>
-          <summary>Step {i + 1}{block.includes("cd skills/") ? ` — ${block.match(/cd skills\/([^\n]+)/)?.[1] ?? "commands"}` : ""}</summary>
+          <summary>Step {i + 1}{label ? ` — ${label}` : ""}</summary>
           <div class="accordion-content">
             <pre class="code-block"><code>{block}</code></pre>
           </div>
         </details>
-      ))}
+        );
+      })}
 
       {book.optional && (
         <section class="optional">
@@ -103,6 +118,11 @@ const howToJsonLd = {
 
   .content-narrow {
     max-width: 800px;
+  }
+
+  .section-intro {
+    color: var(--text-2);
+    margin-bottom: 1rem;
   }
 
   .optional,

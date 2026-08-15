@@ -28,6 +28,16 @@ Audio processing with ffmpeg. Use this skill when you need to **change** audio â
 - **Silence threshold is fixed** â€” `silence_detect.py` uses `noise=-30dB:d=0.5`. Pure tones (e.g. test fixtures) may report no silence; real speech/podcast material works best.
 - **Extract vs video extract** â€” `extract.py` strips video (`-vn`) to WAV. For video-specific workflows, check `video-transformation` `extract_audio.py` too.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* â€” do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/normalize.py --input "<path-to-media>"
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Normalize then put audio back on video
@@ -36,7 +46,7 @@ Audio processing with ffmpeg. Use this skill when you need to **change** audio â
 2. Normalize:
 
 ```bash
-uv run scripts/normalize.py --input clip.mp4
+uv run <skill_directory>/scripts/normalize.py --input clip.mp4
 ```
 
 3. Mux the normalized WAV onto the original video with `video-transformation` `replace_audio.py`.
@@ -45,7 +55,7 @@ uv run scripts/normalize.py --input clip.mp4
 ### Extract clean audio only
 
 ```bash
-uv run scripts/extract.py --input clip.mp4 --output dialogue.wav
+uv run <skill_directory>/scripts/extract.py --input clip.mp4 --output dialogue.wav
 ```
 
 Use `output_path` from JSON for downstream transcription or editing.
@@ -53,22 +63,22 @@ Use `output_path` from JSON for downstream transcription or editing.
 ### Convert for 48 kHz AAC for delivery
 
 ```bash
-uv run scripts/resample.py --input master.wav --sample-rate 48000 --output master_48k.wav
-uv run scripts/convert.py --input master_48k.wav --format aac --output master.m4a
+uv run <skill_directory>/scripts/resample.py --input master.wav --sample-rate 48000 --output master_48k.wav
+uv run <skill_directory>/scripts/convert.py --input master_48k.wav --format aac --output master.m4a
 ```
 
 ### Trim a segment and join clips
 
 ```bash
-uv run scripts/trim.py --input intro.wav --start 0 --end 30 --output intro_trim.wav
-uv run scripts/trim.py --input outro.wav --start 5 --end 60 --output outro_trim.wav
-uv run scripts/concat.py --paths intro_trim.wav outro_trim.wav --output final.wav
+uv run <skill_directory>/scripts/trim.py --input intro.wav --start 0 --end 30 --output intro_trim.wav
+uv run <skill_directory>/scripts/trim.py --input outro.wav --start 5 --end 60 --output outro_trim.wav
+uv run <skill_directory>/scripts/concat.py --paths intro_trim.wav outro_trim.wav --output final.wav
 ```
 
 ### Find silence for auto-editing
 
 ```bash
-uv run scripts/silence_detect.py --input podcast.wav
+uv run <skill_directory>/scripts/silence_detect.py --input podcast.wav
 ```
 
 Read `data.silence_starts` / `data.silence_ends` (seconds) to split on pauses or detect dead air.

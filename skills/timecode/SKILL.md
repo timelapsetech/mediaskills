@@ -38,54 +38,64 @@ Drop-frame timecode skips frame numbers 00 and 01 at the start of each minute **
 - **Missing file timecode** — many MP4/H.264 files have no timecode tag; `extract.py` returns `timecode: null` — derive from fps + duration instead.
 - **Cross-fps retiming** — default `convert.py` preserves **wall-clock** duration (`--preserve realtime`). Use `--preserve frames` only when you need the same frame index at a new rate.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/to_seconds.py --timecode 00:01:30;15 --fps 29.97
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Timecode to seconds (29.97 drop-frame)
 
 ```bash
-uv run scripts/to_seconds.py --timecode 00:01:30;15 --fps 29.97
+uv run <skill_directory>/scripts/to_seconds.py --timecode 00:01:30;15 --fps 29.97
 ```
 
 ### Seconds to drop-frame timecode
 
 ```bash
-uv run scripts/from_seconds.py --seconds 90.5 --fps 29.97
+uv run <skill_directory>/scripts/from_seconds.py --seconds 90.5 --fps 29.97
 ```
 
 ### Add a 5-second slate (wall-clock)
 
 ```bash
-uv run scripts/calculate.py --timecode 01:00:00;00 --op add --offset-seconds 5 --fps 29.97
+uv run <skill_directory>/scripts/calculate.py --timecode 01:00:00;00 --op add --offset-seconds 5 --fps 29.97
 ```
 
 ### Convert 24fps edit point to 29.97 DF sequence
 
 ```bash
-uv run scripts/convert.py --timecode 00:10:00:00 --from-fps 24 --to-fps 29.97
+uv run <skill_directory>/scripts/convert.py --timecode 00:10:00:00 --from-fps 24 --to-fps 29.97
 ```
 
 ### Convert drop-frame to non-drop-frame (same wall-clock)
 
 ```bash
-uv run scripts/convert_df.py --timecode 01:00:00;00 --fps 29.97 --to non-drop-frame
+uv run <skill_directory>/scripts/convert_df.py --timecode 01:00:00;00 --fps 29.97 --to non-drop-frame
 ```
 
 ### Detect format from a timecode string
 
 ```bash
-uv run scripts/detect_format.py --timecode 01:00:00;00 --fps 29.97
+uv run <skill_directory>/scripts/detect_format.py --timecode 01:00:00;00 --fps 29.97
 ```
 
 ### Analyze ffprobe or MediaInfo JSON
 
 ```bash
-uv run scripts/analyze_metadata.py --input /path/to/ffprobe.json
+uv run <skill_directory>/scripts/analyze_metadata.py --input /path/to/ffprobe.json
 ```
 
 ### Read embedded timecode from a file
 
 ```bash
-uv run scripts/extract.py --input /path/to/clip.mov
+uv run <skill_directory>/scripts/extract.py --input /path/to/clip.mov
 ```
 
 ### Map file seconds to embedded SMPTE (broadcast master)
@@ -93,7 +103,7 @@ uv run scripts/extract.py --input /path/to/clip.mov
 After `extract.py` reports e.g. start `00:58:40;00` at `30000/1001`:
 
 ```bash
-uv run scripts/calculate.py --timecode 00:58:40;00 --op add --offset-seconds 80.013 --fps 30000/1001
+uv run <skill_directory>/scripts/calculate.py --timecode 00:58:40;00 --op add --offset-seconds 80.013 --fps 30000/1001
 ```
 
 For full segment manifests with labels, prefer **`program-master`** `label_segments.py` (auto-detects tmcd).

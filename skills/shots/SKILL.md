@@ -42,12 +42,22 @@ Shot manifests and extracted stills write to the **workspace root** `.mediaskill
 | `detect.py` | Scene-cut detection via ffmpeg `select=gt(scene,N)` |
 | `extract-frames.py` | Extract midpoint stills for every shot |
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/detect.py --input "<path-to-media>"
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Shot catalog (cuts only)
 
 ```bash
-uv run scripts/detect.py --input /path/to/clip.mp4
+uv run <skill_directory>/scripts/detect.py --input /path/to/clip.mp4
 ```
 
 Read `shot_count` and `shots` from the JSON result. The manifest path is in `manifest_path` (auto-generated `*_shots.json` under `.mediaskills/generated/`).
@@ -55,14 +65,14 @@ Read `shot_count` and `shots` from the JSON result. The manifest path is in `man
 ### Shot stills for vision analysis
 
 ```bash
-uv run scripts/detect.py --input clip.mp4
-uv run scripts/extract-frames.py --shots-path .mediaskills/generated/clip_shots_*.json
+uv run <skill_directory>/scripts/detect.py --input clip.mp4
+uv run <skill_directory>/scripts/extract-frames.py --shots-path .mediaskills/generated/clip_shots_*.json
 ```
 
 Or detect inline:
 
 ```bash
-uv run scripts/extract-frames.py --input clip.mp4
+uv run <skill_directory>/scripts/extract-frames.py --input clip.mp4
 ```
 
 The updated manifest lists every `frame_path` with per-frame technical metadata (width/height). JPGs land in `.mediaskills/generated/<stem>_shot_frames/`.

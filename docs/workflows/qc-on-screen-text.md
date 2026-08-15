@@ -6,27 +6,26 @@ Extract frames, agent analyzes, compile reports.
 
 ```bash
 # 1. Extract interval frames + manifest
-cd skills/vision-analysis
-uv run scripts/extract_interval_frames.py --input clip.mp4 --interval 2
+uv run <vision-analysis_skill_directory>/scripts/extract_interval_frames.py --input clip.mp4 --interval 2
 
 # 2. Agent analyzes frames (see references/AGENT_FRAME_ANALYSIS.md)
 #    Write per-batch JSON; merge:
-uv run scripts/merge_analysis.py \
+uv run <vision-analysis_skill_directory>/scripts/merge_analysis.py \
   --manifest-path .mediaskills/generated/clip_interval_frames.json \
   --frames-json batch0.json \
   --analysis-path analysis.json
 
 # 3. Validate (required) and report
-uv run scripts/validate_analysis.py --analysis-path analysis.json
-uv run scripts/text_on_screen_report.py --analysis-path analysis.json --force
-uv run scripts/forced_narrative_report.py --analysis-path analysis.json --force
+uv run <vision-analysis_skill_directory>/scripts/validate_analysis.py --analysis-path analysis.json
+uv run <vision-analysis_skill_directory>/scripts/text_on_screen_report.py --analysis-path analysis.json --force
+uv run <vision-analysis_skill_directory>/scripts/forced_narrative_report.py --analysis-path analysis.json --force
 ```
 
 ## OCR-only shortcut (no agent)
 
 ```bash
-uv run scripts/compile_report.py --input clip.mp4 --interval 2
-uv run scripts/compile_forced_narrative_report.py \
+uv run <vision-analysis_skill_directory>/scripts/compile_report.py --input clip.mp4 --interval 2
+uv run <vision-analysis_skill_directory>/scripts/compile_forced_narrative_report.py \
   --onscreen-json .mediaskills/generated/clip_onscreen_text_*.json \
   --input clip.mp4
 ```

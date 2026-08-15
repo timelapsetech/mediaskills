@@ -28,12 +28,22 @@ Automatic speech-to-text and caption file generation. Use this skill when you ne
 - **Language auto-detection** — `detect-language.py` samples the first 60 seconds. Short clips or multilingual content may misreport; pass an explicit language to whisper in a custom workflow if you know the locale.
 - **Video inputs** — transcription extracts mono 16 kHz WAV via ffmpeg. Very long files take proportionally longer; there is no chunking in the default transcribe script.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/transcribe.py --input "<path-to-media>" --model tiny
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Transcribe a clip to SRT + JSON
 
 ```bash
-uv run scripts/transcribe.py --input interview.mp4 --model tiny
+uv run <skill_directory>/scripts/transcribe.py --input interview.mp4 --model tiny
 ```
 
 Returns `data.srt_path`, `data.json_path`, full `text`, and per-segment timings in `data.segments`.
@@ -41,7 +51,7 @@ Returns `data.srt_path`, `data.json_path`, full `text`, and per-segment timings 
 ### Detect language before choosing a model
 
 ```bash
-uv run scripts/detect-language.py --input interview.mp4
+uv run <skill_directory>/scripts/detect-language.py --input interview.mp4
 ```
 
 Check `data.language` and `data.probability` before committing to a larger whisper model.
@@ -49,13 +59,13 @@ Check `data.language` and `data.probability` before committing to a larger whisp
 ### Build SRT from transcript text (no ASR)
 
 ```bash
-uv run scripts/to-srt.py --text "Hello world. This is a test." --duration 6 --output captions.srt
+uv run <skill_directory>/scripts/to-srt.py --text "Hello world. This is a test." --duration 6 --output captions.srt
 ```
 
 ### Build VTT from transcribe JSON
 
 ```bash
-uv run scripts/to-vtt.py --segments-json interview_transcript.json --output captions.vtt
+uv run <skill_directory>/scripts/to-vtt.py --segments-json interview_transcript.json --output captions.vtt
 ```
 
 The JSON file can be the `json_path` from `transcribe.py` (it includes a top-level `segments` array).
@@ -73,7 +83,7 @@ The JSON file can be the `json_path` from `transcribe.py` (it includes a top-lev
 | --- | --- | --- |
 | `ffmpeg not found` | Binary missing | Run `install-media-tools` doctor/install |
 | Empty or nonsense transcript | Music-only, very quiet audio, wrong language | Normalize/extract audio; try larger model |
-| `faster_whisper` import error | uv deps not installed | Run via `uv run scripts/...` not plain `python3` |
+| `faster_whisper` import error | uv deps not installed | Run via `uv run <skill_directory>/scripts/...` not plain `python3` |
 | Cues too short/long from `--text` | Heuristic timing | Pass `--duration` or use real segments JSON |
 | Slow first transcription | Model download | Subsequent runs reuse cached weights |
 

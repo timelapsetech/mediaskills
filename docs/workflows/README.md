@@ -13,3 +13,13 @@ End-to-end command sequences for agents and humans.
 | [29.97 DF edit from timecode](timecode-df-edit.md) | timecode → video-transformation |
 
 Start with [AGENTS.md](../../AGENTS.md) for routing. Every workflow ends with a verification gate — do not deliver until it passes.
+
+## Script paths
+
+Do not `cd` into `skills/<name>` and run `uv run scripts/...`. Skills may be installed outside this repo. Stay in the workspace, resolve each skill's absolute directory from its `SKILL.md`, and invoke:
+
+```bash
+uv run <skill_directory>/scripts/<name>.py ...
+```
+
+Placeholders such as `<inspect_skill_directory>` mean that skill's absolute path.

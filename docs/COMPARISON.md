@@ -25,23 +25,20 @@
 
 ```bash
 # 1. Install skill into your agent environment
-npx skills add timelapsetech/mediaskills@v0.1.3 --skill install-media-tools
-npx skills add timelapsetech/mediaskills@v0.1.3 --skill inspect
+npx skills add timelapsetech/mediaskills@v0.1.4 --skill install-media-tools
+npx skills add timelapsetech/mediaskills@v0.1.4 --skill inspect
 
 # 2. Verify tools
-bash skills/install-media-tools/scripts/doctor.sh
+bash <install-media-tools_skill_directory>/scripts/doctor.sh
 
 # 3. Probe a file (use tests/fixtures/sample.mp4 in this repo)
-cd skills/inspect
-uv run scripts/describe.py --input ../../tests/fixtures/sample.mp4
+uv run <inspect_skill_directory>/scripts/describe.py --input tests/fixtures/sample.mp4
 
 # 4. Trim (video-transformation skill)
-cd ../video-transformation
-uv run scripts/trim.py --input ../../tests/fixtures/sample.mp4 --start 0 --end 0.5
+uv run <video-transformation_skill_directory>/scripts/trim.py --input tests/fixtures/sample.mp4 --start 0 --end 0.5
 
 # 5. Timecode check
-cd ../timecode
-uv run scripts/to_seconds.py --timecode 00:00:01;00 --fps 29.97
+uv run <timecode_skill_directory>/scripts/to_seconds.py --timecode 00:00:01;00 --fps 29.97
 ```
 
 Each step prints JSON with `ok`, `op`, and `data` — agents parse the last stdout line.

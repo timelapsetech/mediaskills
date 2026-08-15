@@ -15,35 +15,35 @@ Open-source [Agent Skills](https://agentskills.io) for media processing — port
 Read [AGENTS.md](AGENTS.md) for skill routing. Machine-readable catalog: [skills/index.json](skills/index.json).
 
 ```bash
-npx skills add timelapsetech/mediaskills@v0.1.3 --skill install-media-tools
-npx skills add timelapsetech/mediaskills@v0.1.3 --skill inspect
-bash skills/install-media-tools/scripts/doctor.sh
+npx skills add timelapsetech/mediaskills@v0.1.4 --skill install-media-tools
+npx skills add timelapsetech/mediaskills@v0.1.4 --skill inspect
+bash <install-media-tools_skill_directory>/scripts/doctor.sh
 ```
 
 ## Install
 
 ```bash
 # List available skills
-npx skills add timelapsetech/mediaskills@v0.1.3 --list
+npx skills add timelapsetech/mediaskills@v0.1.4 --list
 
-# Install all skills (pin @v0.1.3 for reproducibility)
-npx skills add timelapsetech/mediaskills@v0.1.3 --all
+# Install all skills (pin @v0.1.4 for reproducibility)
+npx skills add timelapsetech/mediaskills@v0.1.4 --all
 
 # Install one skill
-npx skills add timelapsetech/mediaskills@v0.1.3 --skill inspect
+npx skills add timelapsetech/mediaskills@v0.1.4 --skill inspect
 
 # Install globally
-npx skills add timelapsetech/mediaskills@v0.1.3 -g --skill audio
+npx skills add timelapsetech/mediaskills@v0.1.4 -g --skill audio
 ```
 
 ## System dependencies
 
 ```bash
-bash skills/install-media-tools/scripts/doctor.sh
-bash skills/install-media-tools/scripts/install.sh   # macOS (brew) or Debian/Ubuntu (apt)
+bash <install-media-tools_skill_directory>/scripts/doctor.sh
+bash <install-media-tools_skill_directory>/scripts/install.sh   # macOS (brew) or Debian/Ubuntu (apt)
 ```
 
-Python scripts use [uv](https://docs.astral.sh/uv/) (`uv run scripts/foo.py`) with PEP 723 inline dependencies.
+Python scripts use [uv](https://docs.astral.sh/uv/) (`uv run <skill_directory>/scripts/foo.py`) with PEP 723 inline dependencies. Resolve `<skill_directory>` from where that skill's `SKILL.md` was loaded — do not run `scripts/foo.py` relative to cwd.
 
 | Skill | Extra requirements |
 | --- | --- |

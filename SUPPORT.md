@@ -16,7 +16,7 @@
 
 ## Getting help
 
-1. Run `bash skills/install-media-tools/scripts/doctor.sh` and fix missing binaries.
+1. Run `bash <install-media-tools_skill_directory>/scripts/doctor.sh` and fix missing binaries.
 2. Run `./scripts/smoke.sh --full --self-test` locally and include failures in your report. (Tests are not run in GitHub Actions — only the doc site deploys there.)
 3. Open a [GitHub issue](https://github.com/timelapsetech/mediaskills/issues) with:
    - Skill name and script
@@ -27,7 +27,7 @@
 ## Version pinning
 
 ```bash
-npx skills add timelapsetech/mediaskills@v0.1.3 --skill inspect
+npx skills add timelapsetech/mediaskills@v0.1.4 --skill inspect
 ```
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.

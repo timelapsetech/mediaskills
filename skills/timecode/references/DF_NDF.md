@@ -1,6 +1,6 @@
 # Drop-frame vs non-drop-frame (NTSC)
 
-Quick reference for agents working with `timecode` skill scripts.
+Quick reference for agents working with `timecode` skill scripts. Invoke them as `uv run <skill_directory>/scripts/<name>.py` using this skill's absolute directory.
 
 ## Display formats
 
@@ -28,8 +28,8 @@ Scripts return multiple second values:
 ## Conversion
 
 ```bash
-uv run scripts/convert_df.py --timecode 01:00:00;00 --fps 29.97 --to non-drop-frame
-uv run scripts/detect_format.py --timecode 01:00:00;00 --fps 29.97
+uv run <skill_directory>/scripts/convert_df.py --timecode 01:00:00;00 --fps 29.97 --to non-drop-frame
+uv run <skill_directory>/scripts/detect_format.py --timecode 01:00:00;00 --fps 29.97
 ```
 
 ## Library

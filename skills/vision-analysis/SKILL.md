@@ -52,28 +52,38 @@ All script outputs write to the **workspace root** `.mediaskills/generated/` (no
 
 Reports condense repeated identical text into single rows. Scene-description hallucinations in `on_screen_text` are filtered at report time. Use `--force` to regenerate reports after re-analysis.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/extract_interval_frames.py --input "<path-to-media>"
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipe: interval frames for text / forced narrative
 
 ```bash
 # 1. Extract 1 frame per second
-uv run scripts/extract_interval_frames.py --input program.mp4
+uv run <skill_directory>/scripts/extract_interval_frames.py --input program.mp4
 
 # 2. For each batch: get paths, analyze images yourself, write batch JSON
-uv run scripts/get_frame_batch.py --manifest-path .mediaskills/generated/program_interval_frames.json --batch-index 0
+uv run <skill_directory>/scripts/get_frame_batch.py --manifest-path .mediaskills/generated/program_interval_frames.json --batch-index 0
 
 # 3. After analyzing images in batch 0, merge your JSON
-uv run scripts/merge_analysis.py \
+uv run <skill_directory>/scripts/merge_analysis.py \
   --manifest-path .mediaskills/generated/program_interval_frames.json \
   --frames-json batch0_analysis.json
 
 # 4. Repeat step 2–3 for batch-index 1, 2, ... until all frames analyzed
 
 # 5. Required validation (do not skip before reports)
-uv run scripts/validate_analysis.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
+uv run <skill_directory>/scripts/validate_analysis.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
 
 # 6. Reports
-uv run scripts/text_on_screen_report.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
-uv run scripts/forced_narrative_report.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
+uv run <skill_directory>/scripts/text_on_screen_report.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
+uv run <skill_directory>/scripts/forced_narrative_report.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
 ```
 
 Read [references/AGENT_FRAME_ANALYSIS.md](references/AGENT_FRAME_ANALYSIS.md) for the exact per-frame JSON schema and classification rules.
@@ -100,16 +110,16 @@ Rules for the agent:
 
 ```bash
 # 1–2. From shots skill: detect cuts, extract midpoint frames
-# uv run ../shots/scripts/detect.py --input program.mp4
-# uv run ../shots/scripts/extract-frames.py --shots-path .mediaskills/generated/program_shots_....json
+# uv run <shots_skill_directory>/scripts/detect.py --input program.mp4
+# uv run <shots_skill_directory>/scripts/extract-frames.py --shots-path .mediaskills/generated/program_shots_....json
 
 # 3. Batch + agent-analyze + merge (same loop as above)
-uv run scripts/get_frame_batch.py --manifest-path .mediaskills/generated/program_shots_....json --batch-index 0
-uv run scripts/merge_analysis.py --manifest-path ... --frames-json batch0_analysis.json
+uv run <skill_directory>/scripts/get_frame_batch.py --manifest-path .mediaskills/generated/program_shots_....json --batch-index 0
+uv run <skill_directory>/scripts/merge_analysis.py --manifest-path ... --frames-json batch0_analysis.json
 
 # 4. Graphics reports
-uv run scripts/graphics_on_screen_report.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
-uv run scripts/extract_title_text.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
+uv run <skill_directory>/scripts/graphics_on_screen_report.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
+uv run <skill_directory>/scripts/extract_title_text.py --analysis-path .mediaskills/generated/program_frame_analysis_....json
 ```
 
 ## Legacy OCR path (no agent vision)
@@ -117,8 +127,8 @@ uv run scripts/extract_title_text.py --analysis-path .mediaskills/generated/prog
 `tesseract` only — no text-type classification:
 
 ```bash
-uv run scripts/compile_report.py --input program.mp4
-uv run scripts/compile_forced_narrative_report.py \
+uv run <skill_directory>/scripts/compile_report.py --input program.mp4
+uv run <skill_directory>/scripts/compile_forced_narrative_report.py \
   --onscreen-json .mediaskills/generated/program_onscreen_text_....json \
   --input program.mp4
 ```

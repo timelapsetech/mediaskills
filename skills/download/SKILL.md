@@ -27,12 +27,22 @@ Fetch remote media with yt-dlp. Use this skill when you have a **URL** and need 
 - **Live streams** — live content may produce partial files if recording is interrupted.
 - **Legal / ToS** — only download content you have rights to access. Respect platform terms and copyright.
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/url.py --url '<https-url>'
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Download a video
 
 ```bash
-uv run scripts/url.py --url 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+uv run <skill_directory>/scripts/url.py --url 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 ```
 
 Example result:
@@ -45,7 +55,7 @@ Example result:
 
 ```bash
 export MEDIASKILLS_DATA_DIR=/var/mediaskills
-uv run scripts/url.py --url 'https://example.com/clip.mp4'
+uv run <skill_directory>/scripts/url.py --url 'https://example.com/clip.mp4'
 ```
 
 Downloads go to `/var/mediaskills/downloads/`.
@@ -53,7 +63,7 @@ Downloads go to `/var/mediaskills/downloads/`.
 ### Chain with inspect
 
 ```bash
-uv run scripts/url.py --url 'https://...' | jq -r '.output_paths[0]' | xargs -I{} uv run ../inspect/scripts/probe.py --input {}
+uv run <skill_directory>/scripts/url.py --url 'https://...' | jq -r '.output_paths[0]' | xargs -I{} uv run <inspect_skill_directory>/scripts/probe.py --input {}
 ```
 
 ## Troubleshooting

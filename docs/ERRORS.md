@@ -6,13 +6,13 @@ Quick routing for agents and humans when scripts fail.
 
 | Message | Fix |
 | --- | --- |
-| `ffmpeg not found` | `bash skills/install-media-tools/scripts/install.sh` or `brew install ffmpeg` |
+| `ffmpeg not found` | `bash <install-media-tools_skill_directory>/scripts/install.sh` or `brew install ffmpeg` |
 | `ffprobe not found` | Same as ffmpeg (usually bundled) |
 | `tesseract not found` | `brew install tesseract` — needed for `image/ocr.py`, `vision-analysis/compile_report.py` |
 | `convert not found` | ImageMagick: `brew install imagemagick` |
 | `yt-dlp not found` | `brew install yt-dlp` for `download/url.py` |
 
-Run `bash skills/install-media-tools/scripts/doctor.sh` for a full report.
+Run `bash <install-media-tools_skill_directory>/scripts/doctor.sh` for a full report.
 
 ## Media probe / input (exit code 3)
 

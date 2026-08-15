@@ -289,7 +289,8 @@ function main() {
         list: `npx skills add timelapsetech/mediaskills@v${index.version} --list`,
         all: `npx skills add timelapsetech/mediaskills@v${index.version} --all`,
         one: `npx skills add timelapsetech/mediaskills@v${index.version} --skill inspect`,
-        doctor: "bash skills/install-media-tools/scripts/doctor.sh",
+        doctor: "bash <install-media-tools_skill_directory>/scripts/doctor.sh",
+        install: "bash <install-media-tools_skill_directory>/scripts/install.sh",
       },
     },
   };

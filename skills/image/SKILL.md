@@ -28,60 +28,70 @@ Still-image processing with ImageMagick, exiftool, and Tesseract. Use this skill
 - **OCR quality** — Tesseract works best on high-contrast, deskewed text. Preprocess with `convert` (grayscale, threshold) for noisy scans. Use `--lang` for non-English (e.g. `deu`, `fra`).
 - **Policy restrictions** — ImageMagick `policy.xml` may block PDF/PS reads on some Linux installs. Error mentions "not authorized".
 
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
+
+```bash
+uv run <skill_directory>/scripts/convert.py --input "<path-to-image>" --format jpg
+```
+
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
 ## Recipes
 
 ### Convert PNG to JPEG
 
 ```bash
-uv run scripts/convert.py --input photo.png --format jpg
+uv run <skill_directory>/scripts/convert.py --input photo.png --format jpg
 ```
 
 ### Resize for web (max width 1200, keep aspect)
 
 ```bash
-uv run scripts/resize.py --input hero.png --width 1200
+uv run <skill_directory>/scripts/resize.py --input hero.png --width 1200
 ```
 
 ### Crop a thumbnail from coordinates
 
 ```bash
-uv run scripts/crop.py --input photo.jpg --width 400 --height 400 --x 100 --y 50
+uv run <skill_directory>/scripts/crop.py --input photo.jpg --width 400 --height 400 --x 100 --y 50
 ```
 
 ### Rotate 90° clockwise
 
 ```bash
-uv run scripts/rotate.py --input scan.png --degrees 90
+uv run <skill_directory>/scripts/rotate.py --input scan.png --degrees 90
 ```
 
 ### Mirror horizontally
 
 ```bash
-uv run scripts/flip.py --input photo.png --direction horizontal
+uv run <skill_directory>/scripts/flip.py --input photo.png --direction horizontal
 ```
 
 ### Shrink file size for sharing
 
 ```bash
-uv run scripts/optimize.py --input large.png
+uv run <skill_directory>/scripts/optimize.py --input large.png
 ```
 
 ### Read camera metadata before editing
 
 ```bash
-uv run scripts/read_exif.py --input IMG_1234.jpg
+uv run <skill_directory>/scripts/read_exif.py --input IMG_1234.jpg
 ```
 
 ### Strip GPS and camera info before upload
 
 ```bash
-uv run scripts/strip_metadata.py --input IMG_1234.jpg
+uv run <skill_directory>/scripts/strip_metadata.py --input IMG_1234.jpg
 ```
 
 ### OCR text from a screenshot
 
 ```bash
-uv run scripts/ocr.py --input screenshot.png
+uv run <skill_directory>/scripts/ocr.py --input screenshot.png
 ```
 
 ## Troubleshooting

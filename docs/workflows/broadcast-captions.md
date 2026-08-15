@@ -6,24 +6,21 @@ Speech to SRT, compliance pass, export SCC/SMPTE-TT.
 
 ```bash
 # 1. Transcribe (or use existing SRT)
-cd skills/speech-captions
-uv run scripts/transcribe.py --input clip.mp4 --model small --output captions.srt
+uv run <speech-captions_skill_directory>/scripts/transcribe.py --input clip.mp4 --model small --output captions.srt
 
 # 2. Validate and format
-cd ../captions-compliance
-uv run scripts/validate.py --input captions.srt
-uv run scripts/format.py --input captions.srt --output captions_fmt.srt
+uv run <captions-compliance_skill_directory>/scripts/validate.py --input captions.srt
+uv run <captions-compliance_skill_directory>/scripts/format.py --input captions.srt --output captions_fmt.srt
 
 # 3. Export broadcast formats
-uv run scripts/to-scc.py --input captions_fmt.srt --output captions.scc
-uv run scripts/to-smpte-tt.py --input captions_fmt.srt --output captions.xml
+uv run <captions-compliance_skill_directory>/scripts/to-scc.py --input captions_fmt.srt --output captions.scc
+uv run <captions-compliance_skill_directory>/scripts/to-smpte-tt.py --input captions_fmt.srt --output captions.xml
 ```
 
 ## One-shot pipeline
 
 ```bash
-cd skills/captions-compliance
-uv run scripts/to-captions-pipeline.py --input clip.mp4 --model tiny
+uv run <captions-compliance_skill_directory>/scripts/to-captions-pipeline.py --input clip.mp4 --model tiny
 ```
 
 ## Agent notes

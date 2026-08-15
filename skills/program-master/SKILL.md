@@ -14,12 +14,15 @@ Build a full-coverage broadcast-master structure report from black+silent separa
 
 Requires Python 3.11+, `uv`, ffmpeg, and ffprobe. Tesseract is governed by the selected OCR policy. Python dependencies are exactly pinned in the executable scripts.
 
-Run the bundled doctor before first use on a new system:
+## Running scripts
+
+This skill's scripts live in `scripts/` alongside this file. Before running any script, resolve its **absolute path** from *this skill's own directory* — do not assume the shell cwd is the skill folder, the repo root, or the workspace. Stay in the workspace (so media paths resolve) and pass the absolute script path to `uv run`:
 
 ```bash
-uv run scripts/doctor.py --profile profiles/broadcast-default.json
+uv run <skill_directory>/scripts/doctor.py --profile <skill_directory>/profiles/broadcast-default.json
 ```
 
+If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain. Run the doctor command above before first use on a new system. Profiles live in this skill's `profiles/` directory — pass their absolute paths the same way.
 ## Shots vs program-master
 
 | Question | Use **program-master** | Use **shots** |
@@ -34,10 +37,10 @@ uv run scripts/doctor.py --profile profiles/broadcast-default.json
 Run this command for normal delivery work:
 
 ```bash
-uv run scripts/run_report.py \
+uv run <skill_directory>/scripts/run_report.py \
   --input /absolute/path/master.mov \
   --output-dir /absolute/path/report_bundle \
-  --profile profiles/broadcast-default.json
+  --profile <skill_directory>/profiles/broadcast-default.json
 ```
 
 Add `--label-overrides /absolute/path/labels.json` when editorial names are known. Do not assemble a final delivery by calling the detector and compiler scripts independently; those scripts are diagnostic components of `run_report.py`.
@@ -163,7 +166,7 @@ Use the report’s timecodes exactly. Do not add a speaker/context column. Do no
 Run the golden test after changing code, thresholds, dependencies, schema, timecode, or rendering:
 
 ```bash
-uv run scripts/self_test.py --work-dir /absolute/path/program-master-self-test
+uv run <skill_directory>/scripts/self_test.py --work-dir /absolute/path/program-master-self-test
 ```
 
 It synthesizes a tmcd MOV with hard cuts, black+silent gaps, a fade-up, and tail black; runs the complete workflow twice; verifies structure, embedded start timecode, fade thumbnail selection, source provenance, QC, PDF readability, and byte-identical deterministic PDFs.
