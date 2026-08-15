@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.5] - 2026-08-15
+
+### Changed
+
+- Skill docs tell agents to treat `command not found` / `No such file or directory` as missing binaries (install/re-link), and to escalate sandbox permissions only on explicit permission denials
+- Install pins and site catalog updated to `@v0.1.5`
+- Agents must expand `<skill_directory>` (never pass it to the shell); docs add sibling-folder + standard-path discovery and `install-media-tools` `locate-skill.sh`
+
 ## [0.1.4] - 2026-08-15
 
 ### Changed
@@ -70,6 +78,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning foll
 - Agent routing: `AGENTS.md`, `docs/workflows/`, `docs/SCRIPT_CONTRACT.md`
 - Local validation: `scripts/check.sh`, `scripts/smoke.sh`, `scripts/smoke_help.py`
 
+[0.1.5]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.5
 [0.1.4]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.4
 [0.1.3]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.3
 [0.1.2]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.2

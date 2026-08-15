@@ -3,7 +3,7 @@
 Start here when choosing a mediaskills skill. Install with:
 
 ```bash
-npx skills add timelapsetech/mediaskills@v0.1.4 --skill <name>
+npx skills add timelapsetech/mediaskills@v0.1.5 --skill <name>
 ```
 
 Machine-readable catalog: [`skills/index.json`](skills/index.json). Regenerate with `python scripts/list_ops.py --write`.
@@ -53,14 +53,31 @@ Missing ffmpeg / tools?
 
 ## Running skill scripts
 
-Skills may live under this repo (`skills/<name>/`), `.agents/skills/<name>/`, or a global skills path. Always invoke scripts by **absolute path** to the directory that contains that skill's `SKILL.md`. Do **not** `cd` into the skill folder (media `--input` paths are usually workspace-relative) and do **not** run `scripts/foo.py` against the current working directory.
+Skills may live under a git checkout (`skills/<name>/`), `$HOME/.agents/skills/<name>/`, `$HOME/.cursor/skills/<name>/`, or a project `.agents/skills/<name>/`. Always invoke scripts by a **real absolute path** to the directory that contains that skill's `SKILL.md`. Do **not** `cd` into the skill folder (media `--input` paths are usually workspace-relative) and do **not** run `scripts/foo.py` against the current working directory.
+
+`<skill_directory>` in recipes is a placeholder. **Never send that token to the shell** (`uv run <skill_directory>/scripts/transcribe.py` will fail). Expand it first.
 
 ```bash
-uv run <skill_directory>/scripts/<name>.py --input "<workspace-or-absolute-media>"
-bash <install-media-tools_skill_directory>/scripts/doctor.sh
+# After SKILL_DIR is a real path, e.g. /home/me/.agents/skills/speech-captions
+uv run "$SKILL_DIR/scripts/transcribe.py" --input "<workspace-or-absolute-media>"
+bash "$INSTALL_MEDIA_TOOLS_DIR/scripts/doctor.sh"
 ```
 
-If the skill path is unknown, locate `SKILL.md` for that skill rather than guessing. Companion files (`profiles/*.json`, references) need the same absolute prefix.
+Resolve `SKILL_DIR` in this order — search yourself; do not ask the user; do not invent a fallback pipeline:
+
+1. Path reported when this `SKILL.md` was loaded (strip `/SKILL.md`).
+2. Sibling of a skill you already ran: if `.../skills/audio/scripts/extract.py` worked, then speech-captions is `.../skills/speech-captions`.
+3. Probe standard locations (`$HOME/.agents/skills/<name>`, `$HOME/.cursor/skills/<name>`, `$PWD/skills/<name>`, …) until `SKILL.md` and the target script exist.
+4. If you can run `install-media-tools` `locate-skill.sh --skill <name>`, use `data.skill_directory` from its JSON.
+
+Companion files (`profiles/*.json`, references) need the same absolute prefix.
+
+## Missing binaries vs permissions
+
+Treat these two failures differently. Escalating sandbox permissions does **not** install tools.
+
+- If `uv`, `ffmpeg`, `ffprobe`, or another required binary reports `No such file or directory` or `command not found`: it is missing or not on PATH. Run `command -v <tool>`. If it does not resolve, use `install-media-tools` doctor/install (or tell the user to install/re-link) — do not retry with wider permissions.
+- Only request sandbox permission escalation when the error is an explicit denial (`Operation not permitted`, `Permission denied`).
 
 ## Always do first
 

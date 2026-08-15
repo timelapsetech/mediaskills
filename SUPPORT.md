@@ -27,7 +27,7 @@
 ## Version pinning
 
 ```bash
-npx skills add timelapsetech/mediaskills@v0.1.4 --skill inspect
+npx skills add timelapsetech/mediaskills@v0.1.5 --skill inspect
 ```
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.

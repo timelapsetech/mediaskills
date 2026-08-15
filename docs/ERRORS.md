@@ -14,6 +14,8 @@ Quick routing for agents and humans when scripts fail.
 
 Run `bash <install-media-tools_skill_directory>/scripts/doctor.sh` for a full report.
 
+`command not found` / `No such file or directory` for `uv`, `ffmpeg`, or other tools is **not** a sandbox permissions problem. Escalating agent sandbox permissions will not put binaries on PATH. Confirm with `command -v <tool>`; only request extra permissions on explicit `Permission denied` / `Operation not permitted`.
+
 ## Media probe / input (exit code 3)
 
 | Symptom | Likely cause | Skill / action |
@@ -64,6 +66,8 @@ Run `bash <install-media-tools_skill_directory>/scripts/doctor.sh` for a full re
 | Burned captions when soft subs needed | `subtitles` extract/mux, not `burn.py` |
 | Normalized audio but didn't mux back | `video-transformation/replace_audio.py` |
 | Used raw ffmpeg when JSON chain needed | Use skill scripts for `output_paths` |
+| Ran `uv run <skill_directory>/scripts/...` literally | Expand the placeholder: sibling of a skill you already ran, or search `$HOME/.agents/skills/<name>` until `SKILL.md` exists. Do not ask the user for the path first. |
+| `No such file` on the `.py` script | Missing skill dir, not a sandbox permission issue — locate the skill, then `uv run /abs/path/scripts/foo.py` |
 
 ## Getting more help
 

@@ -46,7 +46,43 @@ This skill's scripts live in `scripts/` alongside this file. Before running any 
 uv run <skill_directory>/scripts/to_seconds.py --timecode 00:01:30;15 --fps 29.97
 ```
 
-If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing `scripts/<name>.py`. Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+`<skill_directory>` is a **placeholder**. Never pass those angle brackets to the shell — the command will fail. Replace it with a real absolute directory before invoking `uv run`.
+
+How to get that directory (do this yourself; do not ask the user first; do not skip the skill):
+
+1. If your tools showed a filesystem path when loading this `SKILL.md`, strip `SKILL.md` and use that folder.
+2. If you already ran another mediaskills script (for example `.../audio/scripts/extract.py`), this skill is a **sibling** of that folder: same parent, directory name `timecode`.
+3. Otherwise search standard install locations and confirm the script exists:
+
+```bash
+NAME=timecode
+for d in \
+  "$HOME/.agents/skills/$NAME" \
+  "$HOME/.cursor/skills/$NAME" \
+  "$HOME/.codex/skills/$NAME" \
+  "$HOME/.claude/skills/$NAME" \
+  "$PWD/.agents/skills/$NAME" \
+  "$PWD/.cursor/skills/$NAME" \
+  "$PWD/skills/$NAME"
+do
+  if [ -f "$d/SKILL.md" ] && [ -e "$d/scripts/to_seconds.py" ]; then
+    SKILL_DIR=$(cd "$d" && pwd)
+    break
+  fi
+done
+[ -n "$SKILL_DIR" ] || { echo "mediaskills: $NAME not found" >&2; exit 1; }
+uv run "$SKILL_DIR/scripts/to_seconds.py" --timecode 00:01:30;15 --fps 29.97
+```
+
+Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
+
+## Missing binaries vs permissions
+
+Before running any script, treat these two failures differently:
+
+- If a required binary (`uv`, `ffprobe`) reports `No such file or directory` or `command not found`: this is a missing or unreachable binary, **not** a permissions issue. Escalating sandbox permissions will not fix it. Run `command -v uv` and `command -v ffprobe` to see whether they resolve at all. If not, install or re-link them (`install-media-tools` doctor/install) rather than retrying with wider permissions. `ffprobe` is required for `extract.py`; other scripts only need `uv`.
+- Only escalate sandbox permissions if the error is explicitly a permission denial (e.g. `Operation not permitted`, `Permission denied`).
 
 ## Recipes
 

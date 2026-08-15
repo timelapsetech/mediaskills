@@ -66,10 +66,14 @@ Default output: `<workspace>/.mediaskills/generated/` at the repo root — the d
 Resolve the **absolute path** of the skill directory that contains `SKILL.md`. Stay in the workspace (do not `cd` into the skill folder) and pass that path to `uv run`:
 
 ```bash
-uv run <skill_directory>/scripts/probe.py --input /path/to/file.mp4
+uv run /absolute/path/to/inspect/scripts/probe.py --input /path/to/file.mp4
 ```
 
+`<skill_directory>` in docs is a placeholder — never pass those characters to the shell. If you already ran another mediaskills script, this skill is a sibling directory under the same parent. Otherwise search `$HOME/.agents/skills/<name>` (and the other locations in `AGENTS.md`) until `SKILL.md` exists. `install-media-tools` `locate-skill.sh --skill <name>` prints `data.skill_directory`.
+
 Do not run `scripts/probe.py` relative to cwd — skills are often installed outside the git checkout, and cwd is rarely the skill folder. PEP 723 inline dependencies are resolved automatically by `uv run` — no separate `pip install`.
+
+If `uv` or another required binary reports `command not found` / `No such file or directory`, that is a missing PATH tool — not a sandbox permission failure. Confirm with `command -v`; only request extra permissions on explicit `Permission denied` / `Operation not permitted`. Exit code `2` means a missing binary (see [ERRORS.md](ERRORS.md)).
 
 ## Parsing guidance for agents
 

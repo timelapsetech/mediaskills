@@ -1,5 +1,5 @@
 {
-  "version": "0.1.4",
+  "version": "0.1.5",
   "repository": "https://github.com/timelapsetech/mediaskills",
   "spec": "https://agentskills.io/specification",
   "skill_count": 14,
@@ -466,6 +466,12 @@
           "script": "install.sh",
           "language": "bash",
           "op": "install-media-tools.install",
+          "pep723_dependencies": []
+        },
+        {
+          "script": "locate-skill.sh",
+          "language": "bash",
+          "op": "install-media-tools.locate_skill",
           "pep723_dependencies": []
         },
         {

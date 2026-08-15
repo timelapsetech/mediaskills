@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "skills": {
+    "audio": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "0b84b6873768dbaa9fa70716c4449f6814f032b09702d2869dc7c6a2d198a40f"
+    },
+    "captions-compliance": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "5b97aa0c9da11a6c642edddb186320f309257f8d77c11fdeeb8628c466d87072"
+    },
+    "download": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "239d459a951dda65531de1e36fd4a371158c680b8aa5e8106208c1486e452f5a"
+    },
+    "forced-narrative-exact": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "cf459861fdc59e2c898819c54f7ed5a7b3e03057f443c9a0abf75edf48cef218"
+    },
+    "image": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "97ef38a351edd928e65d80f1d3aca0c784e90eb3256e2a377d76a21905bdfae9"
+    },
+    "inspect": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "a927c8562c3d2ba3114ff6481bf8621376c1e6391599b7d4959a96af8fee0743"
+    },
+    "install-media-tools": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "4b99709b7eccadbc1ec0bca22c76b873d1ff6330b22fcd36d0931831e48d149b"
+    },
+    "program-master": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "3fe8769ebc79eef686dc9d3ca3c88e3b6211efba8e8d161d7446c8f9669de54c"
+    },
+    "shots": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "04b33f15b99c9a3d3a89d319698d47dd13ee5aef5d4f5254322a11b574d0f5e9"
+    },
+    "speech-captions": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "6a8c22a9af30db7f0b44e74a6c5cad8e7edadfc5ca2c76145fba928937238687"
+    },
+    "subtitles": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "cc338201356653cdc354707c8031ff4175c67e34f7a857f85467562f85acee4b"
+    },
+    "timecode": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "12cf20b2231e9394b7675fd502d66f8be35027891cec4ce03ac469f4114089ec"
+    },
+    "video-transformation": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "a3e8361b1e0a9de669443602b082264ef66c131adf096780e9a7f5bac912645a"
+    },
+    "vision-analysis": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "2e752f387c9e814136dc0b9dbe210a4ef4ee0099adbc4c91930463a0cad06242"
+    }
+  }
+}

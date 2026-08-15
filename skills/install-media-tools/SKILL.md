@@ -60,7 +60,43 @@ This skill's scripts live in `scripts/` alongside this file. Before running any 
 bash <skill_directory>/scripts/doctor.sh
 ```
 
-If you don't know the skill's absolute path, locate it from where this `SKILL.md` was loaded rather than guessing a relative path.
+`<skill_directory>` is a **placeholder**. Never pass those angle brackets to the shell — the command will fail. Replace it with a real absolute directory before invoking `bash`.
+
+How to get that directory (do this yourself; do not ask the user first; do not skip the skill):
+
+1. If your tools showed a filesystem path when loading this `SKILL.md`, strip `SKILL.md` and use that folder.
+2. If you already ran another mediaskills script (for example `.../audio/scripts/extract.py`), this skill is a **sibling** of that folder: same parent, directory name `install-media-tools`.
+3. Otherwise search standard install locations and confirm the script exists:
+
+```bash
+NAME=install-media-tools
+for d in \
+  "$HOME/.agents/skills/$NAME" \
+  "$HOME/.cursor/skills/$NAME" \
+  "$HOME/.codex/skills/$NAME" \
+  "$HOME/.claude/skills/$NAME" \
+  "$PWD/.agents/skills/$NAME" \
+  "$PWD/.cursor/skills/$NAME" \
+  "$PWD/skills/$NAME"
+do
+  if [ -f "$d/SKILL.md" ] && [ -e "$d/scripts/doctor.sh" ]; then
+    SKILL_DIR=$(cd "$d" && pwd)
+    break
+  fi
+done
+[ -n "$SKILL_DIR" ] || { echo "mediaskills: $NAME not found" >&2; exit 1; }
+bash "$SKILL_DIR/scripts/doctor.sh"
+```
+
+Prefer absolute paths for `--input` / `--output` when cwd is uncertain.
+
+
+## Missing binaries vs permissions
+
+Before running any script, treat these two failures differently:
+
+- If a required binary (`bash`, `python3`) reports `No such file or directory` or `command not found`: this is a missing or unreachable binary, **not** a permissions issue. Escalating sandbox permissions will not fix it. Run `command -v bash` and `command -v python3` to see whether they resolve at all. If not, tell the user to install those shells/tools rather than retrying with wider permissions. This skill's bash scripts do not need `uv`. Use `doctor.sh` to see which media binaries are missing; do not treat `command not found` as a sandbox problem.
+- Only escalate sandbox permissions if the error is explicitly a permission denial (e.g. `Operation not permitted`, `Permission denied`).
 
 ## Recipes
 
@@ -88,6 +124,14 @@ bash <skill_directory>/scripts/install.sh
 - **Debian/Ubuntu** — uses `apt-get` (may prompt for sudo): `ffmpeg imagemagick libimage-exiftool-perl tesseract-ocr`, then installs `yt-dlp` and `uv` via official install scripts when missing
 
 Re-run `doctor.sh` after install to confirm.
+
+### Locate another skill directory
+
+```bash
+bash <skill_directory>/scripts/locate-skill.sh --skill speech-captions
+```
+
+Use `data.skill_directory` from the JSON (a real absolute path) with `uv run`. Do not pass the `<skill_directory>` placeholder through to the shell.
 
 ### List detected tools only
 
@@ -163,6 +207,7 @@ uv --version
 | `scripts/install.sh` | Attempt automated install (brew or apt + yt-dlp/uv bootstrap) |
 | `scripts/detect-tools.sh` | List tools currently on PATH |
 | `scripts/which.sh` | Resolve full path for one tool name |
+| `scripts/locate-skill.sh` | Find an installed mediaskills skill directory (`--skill <name>`) |
 
 ## Acceptance checks (agent must pass before delivery)
 

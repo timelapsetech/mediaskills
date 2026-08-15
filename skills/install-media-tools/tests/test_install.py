@@ -64,6 +64,25 @@ def test_which_ffmpeg():
     assert data["data"]["tool"] == "ffmpeg"
 
 
+def test_locate_skill_inspect():
+    result = run_bash(SCRIPTS / "locate-skill.sh", "--skill", "inspect")
+    assert result.returncode == 0, result.stderr
+    data = parse_json_stdout(result)
+    assert data["ok"] is True
+    assert data["op"] == "install-media-tools.locate_skill"
+    assert data["data"]["skill"] == "inspect"
+    found = Path(data["data"]["skill_directory"])
+    assert (found / "SKILL.md").is_file()
+    assert (found / "scripts" / "describe.py").is_file()
+
+
+def test_locate_skill_missing_name():
+    result = run_bash(SCRIPTS / "locate-skill.sh")
+    assert result.returncode == 1
+    err = json.loads(result.stderr.strip().splitlines()[-1])
+    assert err["ok"] is False
+
+
 def test_install_syntax():
     result = subprocess.run(
         ["bash", "-n", str(SCRIPTS / "install.sh")],

@@ -47,8 +47,10 @@ const { install } = catalog;
       <p>Most skills need <strong>ffmpeg</strong> and <strong>ffprobe</strong>. The <code>install-media-tools</code> skill detects and installs missing binaries on macOS and Debian/Ubuntu.</p>
       <pre class="code-block"><code>{install.commands.install}</code></pre>
       <p>
-        Resolve <code>&lt;skill_directory&gt;</code> from where that skill’s <code>SKILL.md</code> was loaded.
-        Stay in the workspace and pass the absolute script path — do not assume cwd is the skill folder.
+        <code>&lt;skill_directory&gt;</code> in commands is a placeholder — never pass those angle brackets to the shell.
+        Use the folder that contains that skill’s <code>SKILL.md</code>, a sibling of a skill you already ran, or
+        <code>install-media-tools</code> <code>locate-skill.sh --skill &lt;name&gt;</code>. Stay in the workspace and pass
+        the absolute script path.
       </p>
 
       <h2>Agent routing</h2>
