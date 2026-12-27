@@ -29,7 +29,7 @@
 ```bash
 npx skills add timelapsetech/mediaskills --skill inspect
 # pin a release:
-npx skills add timelapsetech/mediaskills@v0.1.6 --skill inspect
+npx skills add timelapsetech/mediaskills@v0.1.7 --skill inspect
 ```
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.

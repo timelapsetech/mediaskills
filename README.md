@@ -23,7 +23,7 @@ npx skills add timelapsetech/mediaskills --skill inspect
 bash <install-media-tools_skill_directory>/scripts/doctor.sh
 ```
 
-Listed on [skills.sh](https://skills.sh/timelapsetech/mediaskills). Pin `@v0.1.6` when you need a reproducible install.
+Listed on [skills.sh](https://skills.sh/timelapsetech/mediaskills). Pin `@v0.1.7` when you need a reproducible install.
 
 ## Install
 
@@ -38,7 +38,7 @@ npx skills add timelapsetech/mediaskills --all
 npx skills add timelapsetech/mediaskills --skill inspect
 
 # Pin a release for reproducible environments
-npx skills add timelapsetech/mediaskills@v0.1.6 --skill inspect
+npx skills add timelapsetech/mediaskills@v0.1.7 --skill inspect
 
 # Install globally
 npx skills add timelapsetech/mediaskills -g --skill audio

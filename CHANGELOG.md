@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.7] - 2026-12-27
+
+### Added
+
+- Per-script `uv lock --script` SHA-256 lockfiles (`<script>.py.lock`) for every skill script with PEP 723 dependencies
+- Repo-wide security regression tests (`tests/test_security.py`) and Ruff Bandit (`S`) linting in `scripts/check.sh`
+- Skill-mirror sync/check (`scripts/sync_skill_mirrors.py`) so `.agents/skills/` and `agent/skills/` cannot drift from `skills/`
+
+### Changed
+
+- Exact-pinned all PEP 723 skill dependencies (`timecode==1.5.1`, `pillow==13.0.0`, `pytesseract==0.3.13`, `numpy==2.4.6`, `opencv-python-headless==4.14.0.94`, `faster-whisper==1.2.1`); upgraded `pypdf` to `7.4.2` and `reportlab` to `5.2.0`
+- Hardened `download/url.py` (http/https only, `--no-exec --no-playlist --`), ImageMagick/ExifTool/OCR wrappers, Whisper `--model` allowlist (`--allow-custom-model` opt-in), and `scan_caption_band.py` `--frames-dir` deletion guard
+- `scripts/bootstrap.sh` no longer pipes the uv installer into a shell; `install-media-tools` pins the Linux `uv` pip fallback to `uv==0.14.0`
+- Site dependencies upgraded (`astro@7.5.3`) and GitHub Actions pinned to commit SHAs
+- README and site install commands keep unpinned `npx skills add timelapsetech/mediaskills`; `@v0.1.7` is the pin for reproducible installs
+
 ## [0.1.6] - 2026-12-27
 
 ### Added
@@ -92,6 +108,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning foll
 - Agent routing: `AGENTS.md`, `docs/workflows/`, `docs/SCRIPT_CONTRACT.md`
 - Local validation: `scripts/check.sh`, `scripts/smoke.sh`, `scripts/smoke_help.py`
 
+[0.1.7]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.7
 [0.1.6]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.6
 [0.1.5]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.5
 [0.1.4]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.4

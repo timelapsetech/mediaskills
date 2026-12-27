@@ -47,5 +47,5 @@ Out of scope:
 
 - Run `doctor.sh` before processing untrusted environments.
 - Set `MEDIASKILLS_DATA_DIR` to an isolated directory when testing unknown inputs.
-- Pin a release tag or commit SHA (`npx skills add timelapsetech/mediaskills@v0.1.6`) for reproducible production/CI installs.
+- Pin a release tag or commit SHA (`npx skills add timelapsetech/mediaskills@v0.1.7`) for reproducible production/CI installs.
 - Do not pass unsanitized URLs to `download/url.py` without reviewing yt-dlp's behavior.
