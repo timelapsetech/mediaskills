@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["timecode>=1.5.1"]
+# dependencies = ["timecode==1.5.1"]
 # ///
 
 """Infer timecode format from ffprobe or MediaInfo-style metadata JSON."""

@@ -34,7 +34,7 @@ def main() -> None:
     op = "image.read_exif"
     path = validate_input_path(args.input, op)
     require_cmd("exiftool", op)
-    result = run(["exiftool", "-json", str(path)], op)
+    result = run(["exiftool", "-json", "--", str(path.resolve())], op)
     data = json.loads(result.stdout)
     emit_success(op, data)
 

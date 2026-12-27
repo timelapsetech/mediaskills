@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pypdf==6.14.2"]
+# dependencies = ["pypdf==7.4.2"]
 # ///
 
 """Validate a complete program-master report bundle and fail on any invariant violation."""

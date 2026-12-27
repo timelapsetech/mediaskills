@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["reportlab==5.0.0", "timecode==1.5.1"]
+# dependencies = ["reportlab==5.2.0", "timecode==1.5.1"]
 # ///
 
 """Compile a labeled program-master manifest into a thumbnail-led PDF report."""

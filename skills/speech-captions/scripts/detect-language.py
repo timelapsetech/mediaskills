@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["faster-whisper>=1.0.3"]
+# dependencies = ["faster-whisper==1.2.1"]
 # ///
 
 """Detect the spoken language in an audio or video file."""
@@ -19,6 +19,7 @@ from _mediaskills_common import (
     require_cmd,
     run,
     validate_input_path,
+    validate_whisper_model,
 )
 
 
@@ -35,6 +36,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="faster-whisper model size (default: tiny)",
     )
     parser.add_argument(
+        "--allow-custom-model",
+        action="store_true",
+        help="Allow non-allowlisted HuggingFace model IDs or local model paths",
+    )
+    parser.add_argument(
         "--sample-seconds",
         type=float,
         default=60.0,
@@ -46,6 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = build_parser().parse_args()
     op = "speech_captions.detect_language"
+    model_name = validate_whisper_model(args.model, op, allow_custom=args.allow_custom_model)
     path = validate_input_path(args.input, op)
     require_cmd("ffmpeg", op)
 
@@ -72,7 +79,7 @@ def main() -> None:
 
         from faster_whisper import WhisperModel
 
-        model = WhisperModel(args.model, device="cpu", compute_type="int8")
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
         emit_progress("detecting", 60)
         _, info = model.transcribe(str(wav), beam_size=1)
         lang = getattr(info, "language", None)

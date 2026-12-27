@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["numpy>=2", "opencv-python-headless>=4.10", "pytesseract>=0.3.13"]
+# dependencies = ["numpy==2.4.6", "opencv-python-headless==4.14.0.94", "pytesseract==0.3.13"]
 # ///
 
 """Refine agent-transcribed forced-narrative cues to exact source-frame boundaries."""

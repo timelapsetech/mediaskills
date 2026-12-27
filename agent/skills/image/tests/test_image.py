@@ -208,3 +208,28 @@ def test_ocr(sample_image: Path):
 def test_missing_input():
     result = run_script(SCRIPTS / "convert.py")
     assert result.returncode != 0
+
+
+@pytest.mark.parametrize("bad_fmt", ["mvg", "msl", "svg", "../evil", "png:extra"])
+def test_convert_rejects_unsafe_format(sample_image: Path, bad_fmt: str):
+    result = run_script(
+        SCRIPTS / "convert.py",
+        "--input",
+        str(sample_image),
+        "--format",
+        bad_fmt,
+    )
+    assert result.returncode != 0
+    assert '"ok": false' in result.stderr
+
+
+@pytest.mark.parametrize("bad_lang", ["--oem", "../eng", "eng;id"])
+def test_ocr_rejects_unsafe_lang(sample_image: Path, bad_lang: str):
+    result = run_script(
+        SCRIPTS / "ocr.py",
+        "--input",
+        str(sample_image),
+        f"--lang={bad_lang}",
+    )
+    assert result.returncode != 0
+    assert '"ok": false' in result.stderr

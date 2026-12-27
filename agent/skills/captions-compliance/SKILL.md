@@ -1,8 +1,13 @@
 ---
-description: "Broadcast caption compliance — validate and format SRT, export CEA-608 SCC and SMPTE-TT, flag busy-zone collisions, and transcribe speech to captions. Use when delivering FCC-aligned captions or handoff to linear/broadcast workflows."
-license: "MIT"
-metadata: {"mediaskills-category":"captions","mediaskills-binaries":"ffmpeg"}
+name: captions-compliance
+description: Broadcast caption compliance — validate and format SRT, export CEA-608 SCC and SMPTE-TT, flag busy-zone collisions, and transcribe speech to captions. Use when delivering FCC-aligned captions or handoff to linear/broadcast workflows.
+license: MIT
+compatibility: Requires Python 3.11+. `to-captions-pipeline.py` needs ffmpeg and faster-whisper (via `uv run`). Run scripts via `uv run`.
+metadata:
+  mediaskills-category: captions
+  mediaskills-binaries: ffmpeg
 ---
+
 # Captions Compliance
 
 Validate, normalize, and export captions for broadcast and streaming delivery. Scripts follow **FCC-oriented readability heuristics** (line length, duration, overlap) and produce **CEA-608 SCC** (Scenarist V1.0) and **SMPTE-TT / TTML** for downstream systems.

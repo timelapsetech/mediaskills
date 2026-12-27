@@ -215,6 +215,21 @@ def test_to_captions_pipeline_help():
     assert result.returncode == 0
     assert "--input" in result.stdout
     assert "--model" in result.stdout
+    assert "--allow-custom-model" in result.stdout
+
+
+def test_to_captions_pipeline_rejects_untrusted_model(tmp_path: Path):
+    dummy = tmp_path / "dummy.mp4"
+    dummy.write_bytes(b"0")
+    result = run_script(
+        SCRIPTS / "to-captions-pipeline.py",
+        "--input",
+        str(dummy),
+        "--model",
+        "attacker/backdoor-whisper",
+    )
+    assert result.returncode != 0
+    assert "allowlist" in result.stderr
 
 
 @pytest.mark.skipif(

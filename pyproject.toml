@@ -20,3 +20,15 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint]
+select = ["S"]
+ignore = [
+    "S101",  # assert used in tests and invariants
+    "S311",  # non-cryptographic random suffixes for generated filenames
+    "S603",  # subprocess calls intentionally use argv lists without shell=True
+    "S607",  # media binaries (ffmpeg, ffprobe, convert, etc.) are resolved via PATH
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S108"]

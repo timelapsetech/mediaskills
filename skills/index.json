@@ -143,7 +143,7 @@
           "language": "python",
           "op": "caption.to_captions_pipeline",
           "pep723_dependencies": [
-            "#   \"faster-whisper>=1.0.3",
+            "#   \"faster-whisper==1.2.1",
             "#"
           ],
           "common_flags": [
@@ -213,8 +213,8 @@
           "language": "python",
           "op": "forced_narrative_exact.audit_completeness",
           "pep723_dependencies": [
-            "numpy>=2",
-            "opencv-python-headless>=4.10"
+            "numpy==2.4.6",
+            "opencv-python-headless==4.14.0.94"
           ],
           "common_flags": [
             "--input",
@@ -235,9 +235,9 @@
           "language": "python",
           "op": "forced_narrative_exact.refine_boundaries",
           "pep723_dependencies": [
-            "numpy>=2",
-            "opencv-python-headless>=4.10",
-            "pytesseract>=0.3.13"
+            "numpy==2.4.6",
+            "opencv-python-headless==4.14.0.94",
+            "pytesseract==0.3.13"
           ],
           "common_flags": [
             "--input",
@@ -249,8 +249,8 @@
           "language": "python",
           "op": "forced_narrative_exact.scan_caption_band",
           "pep723_dependencies": [
-            "Pillow>=10",
-            "pytesseract>=0.3.13"
+            "pillow==13.0.0",
+            "pytesseract==0.3.13"
           ],
           "common_flags": [
             "--input",
@@ -513,7 +513,7 @@
           "language": "python",
           "op": "program_master.compile_pdf",
           "pep723_dependencies": [
-            "reportlab==5.0.0",
+            "reportlab==5.2.0",
             "timecode==1.5.1"
           ],
           "common_flags": [
@@ -572,8 +572,8 @@
           "language": "python",
           "op": "program_master.run_report",
           "pep723_dependencies": [
-            "pypdf==6.14.2",
-            "reportlab==5.0.0",
+            "pypdf==7.4.2",
+            "reportlab==5.2.0",
             "timecode==1.5.1"
           ],
           "common_flags": [
@@ -594,8 +594,8 @@
           "language": "python",
           "op": "program_master.self_test",
           "pep723_dependencies": [
-            "pypdf==6.14.2",
-            "reportlab==5.0.0",
+            "pypdf==7.4.2",
+            "reportlab==5.2.0",
             "timecode==1.5.1"
           ],
           "common_flags": [
@@ -608,7 +608,7 @@
           "language": "python",
           "op": "program_master.validate_report",
           "pep723_dependencies": [
-            "pypdf==6.14.2"
+            "pypdf==7.4.2"
           ],
           "common_flags": [
             "--output"
@@ -659,7 +659,7 @@
           "language": "python",
           "op": "speech_captions.detect_language",
           "pep723_dependencies": [
-            "faster-whisper>=1.0.3"
+            "faster-whisper==1.2.1"
           ],
           "common_flags": [
             "--input"
@@ -688,7 +688,7 @@
           "language": "python",
           "op": "speech_captions.transcribe",
           "pep723_dependencies": [
-            "faster-whisper>=1.0.3"
+            "faster-whisper==1.2.1"
           ],
           "common_flags": [
             "--input"
@@ -710,7 +710,7 @@
           "language": "python",
           "op": "subtitles.burn",
           "pep723_dependencies": [
-            "#   \"pillow>=10.0.0",
+            "#   \"pillow==13.0.0",
             "#"
           ],
           "common_flags": [
@@ -761,7 +761,7 @@
           "language": "python",
           "op": "timecode.analyze_metadata",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--input"
@@ -772,7 +772,7 @@
           "language": "python",
           "op": "timecode.calculate",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--timecode",
@@ -784,7 +784,7 @@
           "language": "python",
           "op": "timecode.convert",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--timecode"
@@ -795,7 +795,7 @@
           "language": "python",
           "op": "timecode.convert_df",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--timecode",
@@ -807,7 +807,7 @@
           "language": "python",
           "op": "timecode.detect_format",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--timecode",
@@ -819,7 +819,7 @@
           "language": "python",
           "op": "timecode.extract",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--input"
@@ -830,7 +830,7 @@
           "language": "python",
           "op": "timecode.from_seconds",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--fps"
@@ -841,7 +841,7 @@
           "language": "python",
           "op": null,
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": []
         },
@@ -850,7 +850,7 @@
           "language": "python",
           "op": "timecode.to_seconds",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--timecode",
@@ -995,7 +995,7 @@
           "language": "python",
           "op": "vision.compile_forced_narrative_report",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": [
             "--input"
@@ -1031,7 +1031,7 @@
           "language": "python",
           "op": "vision.forced_narrative_report",
           "pep723_dependencies": [
-            "timecode>=1.5.1"
+            "timecode==1.5.1"
           ],
           "common_flags": []
         },

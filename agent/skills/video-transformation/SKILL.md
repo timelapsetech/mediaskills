@@ -1,8 +1,13 @@
 ---
-description: "Transform video with ffmpeg — trim, concatenate, transcode, scale, proxy, extract frames and audio, create GIFs, replace audio tracks, and other stream manipulation. Use when changing video files through editing cuts, codec conversion, resizing, muxing, or derivative exports."
-license: "MIT"
-metadata: {"mediaskills-category":"video","mediaskills-binaries":"ffmpeg, ffprobe"}
+name: video-transformation
+description: Transform video with ffmpeg — trim, concatenate, transcode, scale, proxy, extract frames and audio, create GIFs, replace audio tracks, and other stream manipulation. Use when changing video files through editing cuts, codec conversion, resizing, muxing, or derivative exports.
+license: MIT
+compatibility: Requires ffmpeg and ffprobe on PATH. Scripts are Python 3.11+, run via `uv run` (no separate install step).
+metadata:
+  mediaskills-category: video
+  mediaskills-binaries: ffmpeg, ffprobe
 ---
+
 # Video Transformation
 
 ffmpeg-based video operations: editorial cuts, transcoding, scaling, muxing, and derivative exports. Outputs land in the **workspace root** `.mediaskills/generated/` unless you pass `--output`. Override base path with `$MEDIASKILLS_DATA_DIR`.

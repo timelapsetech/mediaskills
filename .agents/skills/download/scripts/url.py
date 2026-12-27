@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import subprocess
-import tempfile
 from pathlib import Path
 
 from _mediaskills_common import (
@@ -20,6 +19,7 @@ from _mediaskills_common import (
     main_wrapper,
     mediaskills_dir,
     require_cmd,
+    validate_media_url,
 )
 
 
@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
         description=__doc__,
         epilog="Example: uv run url.py --url 'https://www.youtube.com/watch?v=...'",
     )
-    parser.add_argument("--url", "-u", required=True, help="Media URL to download")
+    parser.add_argument("--url", "-u", required=True, help="http(s) media URL to download")
     return parser
 
 
@@ -48,9 +48,7 @@ def newest_file(directory: Path) -> Path | None:
 def main() -> None:
     args = build_parser().parse_args()
     op = "download.url"
-    url = args.url.strip()
-    if not url:
-        emit_error(op, "URL is required", code=1)
+    url = validate_media_url(args.url, op)
 
     out_dir = downloads_dir()
     require_cmd("yt-dlp", op)
@@ -59,39 +57,33 @@ def main() -> None:
     emit_progress("downloading", 20)
     out_path: Path | None = None
 
-    with tempfile.NamedTemporaryFile(mode="w+", delete=False) as tmp:
-        tmp_path = Path(tmp.name)
-
-    try:
-        result = subprocess.run(
-            [
-                "yt-dlp",
-                "--newline",
-                "-o",
-                output_template,
-                "--print",
-                "after_move:filepath",
-                url,
-            ],
+    common_flags = [
+        "yt-dlp",
+        "--no-exec",
+        "--no-playlist",
+        "--newline",
+        "-o",
+        output_template,
+    ]
+    result = subprocess.run(
+        [*common_flags, "--print", "after_move:filepath", "--", url],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode == 0 and result.stdout.strip():
+        out_path = Path(result.stdout.strip().splitlines()[-1])
+    else:
+        fallback = subprocess.run(
+            [*common_flags, "--", url],
             capture_output=True,
             text=True,
         )
-        if result.returncode == 0 and result.stdout.strip():
-            out_path = Path(result.stdout.strip().splitlines()[-1])
-        else:
-            fallback = subprocess.run(
-                ["yt-dlp", "--newline", "-o", output_template, url],
-                capture_output=True,
-                text=True,
-            )
-            if fallback.returncode != 0:
-                err = (fallback.stderr or result.stderr or "yt-dlp failed")[-400:]
-                emit_error(op, f"yt-dlp failed: {err}", code=EXIT_PROCESSING)
-            candidate = newest_file(out_dir)
-            if candidate is not None:
-                out_path = candidate
-    finally:
-        tmp_path.unlink(missing_ok=True)
+        if fallback.returncode != 0:
+            err = (fallback.stderr or result.stderr or "yt-dlp failed")[-400:]
+            emit_error(op, f"yt-dlp failed: {err}", code=EXIT_PROCESSING)
+        candidate = newest_file(out_dir)
+        if candidate is not None:
+            out_path = candidate
 
     emit_progress("done", 100)
 

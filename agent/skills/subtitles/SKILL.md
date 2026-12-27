@@ -1,8 +1,13 @@
 ---
-description: "Convert, shift, extract, and burn subtitle files (SRT/WebVTT). Use when you already have caption text or embedded subtitle tracks and need format conversion, sync adjustment, extraction from containers, or hardcoded captions on video."
-license: "MIT"
-metadata: {"mediaskills-category":"captions","mediaskills-binaries":"ffmpeg, ffprobe"}
+name: subtitles
+description: Convert, shift, extract, and burn subtitle files (SRT/WebVTT). Use when you already have caption text or embedded subtitle tracks and need format conversion, sync adjustment, extraction from containers, or hardcoded captions on video.
+license: MIT
+compatibility: Requires ffmpeg and ffprobe on PATH. `burn.py` also needs Pillow (installed via `uv run`). Scripts are Python 3.11+.
+metadata:
+  mediaskills-category: captions
+  mediaskills-binaries: ffmpeg, ffprobe
 ---
+
 # Subtitles
 
 Subtitle file operations and burn-in. Use this skill when you need to **work with caption files or embedded tracks** — not automatic speech recognition (use `speech-captions` for that).

@@ -17,6 +17,8 @@ from _mediaskills_common import (
     require_cmd,
     resolve_output,
     run,
+    safe_imagemagick_path,
+    validate_image_format,
     validate_input_path,
 )
 
@@ -41,11 +43,13 @@ def main() -> None:
     args = build_parser().parse_args()
     op = "image.convert"
     path = validate_input_path(args.input, op)
-    fmt = args.format.lstrip(".")
+    fmt = validate_image_format(args.format, op)
     out = resolve_output(str(path), f".{fmt}", args.output)
+    if args.output and out.suffix:
+        validate_image_format(out.suffix, op)
     out.parent.mkdir(parents=True, exist_ok=True)
     require_cmd("convert", op)
-    run(["convert", str(path), str(out)], op)
+    run(["convert", safe_imagemagick_path(path, op), safe_imagemagick_path(out, op)], op)
     emit_success(op, {"output_path": str(out)}, [str(out)])
 
 

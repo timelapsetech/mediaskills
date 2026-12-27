@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pypdf==6.14.2", "reportlab==5.0.0", "timecode==1.5.1"]
+# dependencies = ["pypdf==7.4.2", "reportlab==5.2.0", "timecode==1.5.1"]
 # ///
 
 """Run segmentation, Markdown/JSON/PDF compilation, and fail-closed QC in one command."""

@@ -1,8 +1,13 @@
 ---
-description: "Convert, resize, crop, rotate, flip, optimize, read EXIF, strip metadata, and OCR images using ImageMagick, exiftool, and Tesseract. Use when you need to transform still images, reduce file size, inspect camera metadata, remove sensitive EXIF before sharing, or extract text from screenshots and scans."
-license: "MIT"
-metadata: {"mediaskills-category":"transform","mediaskills-binaries":"convert, exiftool, tesseract"}
+name: image
+description: Convert, resize, crop, rotate, flip, optimize, read EXIF, strip metadata, and OCR images using ImageMagick, exiftool, and Tesseract. Use when you need to transform still images, reduce file size, inspect camera metadata, remove sensitive EXIF before sharing, or extract text from screenshots and scans.
+license: MIT
+compatibility: Requires ImageMagick (`convert`), exiftool, and tesseract on PATH. Scripts are Python 3.11+, run via `uv run`.
+metadata:
+  mediaskills-category: transform
+  mediaskills-binaries: convert, exiftool, tesseract
 ---
+
 # Image
 
 Still-image processing with ImageMagick, exiftool, and Tesseract. Use this skill when you need to **modify or inspect raster images** (PNG, JPEG, WebP, TIFF, etc.).

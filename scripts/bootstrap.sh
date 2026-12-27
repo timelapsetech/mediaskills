@@ -4,9 +4,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 if ! command -v uv >/dev/null 2>&1; then
-  echo "Installing uv..."
-  curl -LsSf https://astral.sh/uv/install.sh | sh
-  export PATH="$HOME/.local/bin:$PATH"
+  echo "ERROR: uv is required but not found on PATH." >&2
+  echo "Install uv via your package manager (e.g. 'brew install uv' or 'python3 -m pip install --user uv==0.14.0')" >&2
+  echo "or review the official install guide at https://docs.astral.sh/uv/getting-started/installation/" >&2
+  exit 1
 fi
 
 echo "==> uv sync (dev dependencies)"

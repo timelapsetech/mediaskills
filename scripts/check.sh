@@ -20,8 +20,18 @@ fi
 echo "==> Checking vendored library sync"
 python3 scripts/sync_shared_libs.py --check
 
+echo "==> Checking skill mirrors sync"
+python3 scripts/sync_skill_mirrors.py --check
+
 echo "==> Checking skills index.json"
 python3 scripts/list_ops.py --check
+
+echo "==> Running ruff security lint"
+if command -v uv >/dev/null 2>&1; then
+  uv run ruff check skills scripts tests _shared
+else
+  ruff check skills scripts tests _shared
+fi
 
 echo "==> Running pytest"
 if command -v uv >/dev/null 2>&1; then

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["faster-whisper>=1.0.3"]
+# dependencies = ["faster-whisper==1.2.1"]
 # ///
 
 """Transcribe audio/video to text, timed segments, SRT, and JSON."""
@@ -23,6 +23,7 @@ from _mediaskills_common import (
     resolve_output,
     run,
     validate_input_path,
+    validate_whisper_model,
 )
 
 
@@ -40,6 +41,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="faster-whisper model size (default: tiny)",
     )
     parser.add_argument(
+        "--allow-custom-model",
+        action="store_true",
+        help="Allow non-allowlisted HuggingFace model IDs or local model paths",
+    )
+    parser.add_argument(
         "--json-output",
         help="Path for transcript JSON (default: auto-generated alongside SRT)",
     )
@@ -53,6 +59,7 @@ def extract_wav(src: str, dst: Path, op: str) -> None:
 def main() -> None:
     args = build_parser().parse_args()
     op = "speech_captions.transcribe"
+    model_name = validate_whisper_model(args.model, op, allow_custom=args.allow_custom_model)
     path = validate_input_path(args.input, op)
     require_cmd("ffmpeg", op)
 
@@ -64,7 +71,7 @@ def main() -> None:
         emit_progress("loading model", 25)
         from faster_whisper import WhisperModel
 
-        model = WhisperModel(args.model, device="cpu", compute_type="int8")
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
 
         emit_progress("transcribing", 40)
         segments_iter, info = model.transcribe(str(wav), beam_size=1)

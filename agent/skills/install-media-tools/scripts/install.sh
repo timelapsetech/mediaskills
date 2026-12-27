@@ -14,9 +14,9 @@ Default: report missing tools and the commands to install them. No packages chan
 --yes     Apply brew/apt installs after you have reviewed the plan.
 --help    Show this help.
 
-Does not run curl|sh, does not download unpinned yt-dlp/uv binaries, and does not
-prompt for sudo. If apt needs a password, the JSON plan lists the sudo commands
-for a human to run.
+Does not pipe remote installers into a shell, does not download unpinned
+yt-dlp/uv binaries, and does not prompt for sudo. If apt needs a password, the
+JSON plan lists the sudo commands for a human to run.
 EOF
 }
 
@@ -51,6 +51,7 @@ if [[ "$YES" == true ]]; then
 fi
 
 TOOLS="ffmpeg ffprobe convert exiftool tesseract yt-dlp uv"
+UV_PIP_VERSION="0.14.0"
 
 have() {
   command -v "$1" >/dev/null 2>&1
@@ -88,7 +89,7 @@ plan_debian() {
   add_cmd "sudo apt-get update"
   add_cmd "sudo apt-get install -y ffmpeg imagemagick libimage-exiftool-perl tesseract-ocr yt-dlp"
   if ! have uv; then
-    add_cmd "python3 -m pip install --user uv"
+    add_cmd "python3 -m pip install --user uv==${UV_PIP_VERSION}"
     add_cmd "# or install uv from https://docs.astral.sh/uv/getting-started/installation/ (review the installer before running it)"
   fi
 }
@@ -162,8 +163,8 @@ apply_uv_pip() {
     return
   fi
   emit_progress "uv" 80
-  if have python3 && python3 -m pip install --user uv; then
-    ACTIONS+=("uv: pip --user")
+  if have python3 && python3 -m pip install --user "uv==${UV_PIP_VERSION}"; then
+    ACTIONS+=("uv: pip --user uv==${UV_PIP_VERSION}")
     return
   fi
   ACTIONS+=("uv: install manually from https://docs.astral.sh/uv/getting-started/installation/")

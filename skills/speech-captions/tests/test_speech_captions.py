@@ -114,3 +114,18 @@ def test_to_vtt_from_segments(tmp_path: Path):
     content = out.read_text(encoding="utf-8")
     assert "WEBVTT" in content
     assert "First line." in content
+
+
+@pytest.mark.parametrize("script_name", ["transcribe.py", "detect-language.py"])
+def test_rejects_untrusted_whisper_model(tmp_path: Path, script_name: str):
+    dummy = tmp_path / "dummy.wav"
+    dummy.write_bytes(b"0")
+    result = run_script(
+        SCRIPTS / script_name,
+        "--input",
+        str(dummy),
+        "--model",
+        "attacker/backdoor-whisper",
+    )
+    assert result.returncode != 0
+    assert "allowlist" in result.stderr

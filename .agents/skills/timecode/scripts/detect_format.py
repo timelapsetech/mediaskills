@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["timecode>=1.5.1"]
+# dependencies = ["timecode==1.5.1"]
 # ///
 
 """Infer drop-frame vs non-drop-frame from a timecode string and optional fps."""

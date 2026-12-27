@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["numpy>=2", "opencv-python-headless>=4.10"]
+# dependencies = ["numpy==2.4.6", "opencv-python-headless==4.14.0.94"]
 # ///
 
 """Audit report coverage against frame-aligned texted/textless program regions."""

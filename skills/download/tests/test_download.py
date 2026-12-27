@@ -32,6 +32,24 @@ def test_missing_url():
     assert result.returncode != 0
 
 
+@pytest.mark.parametrize(
+    "bad_url",
+    [
+        "--exec=touch /tmp/pwn",
+        "-o /tmp/evil",
+        "file:///etc/passwd",
+        "javascript:alert(1)",
+        "ftp://example.com/video.mp4",
+        "https://example.com/video.mp4 --exec id",
+        "https://",
+    ],
+)
+def test_rejects_unsafe_url(bad_url: str):
+    result = run_script(SCRIPTS / "url.py", f"--url={bad_url}")
+    assert result.returncode != 0
+    assert '"ok": false' in result.stderr
+
+
 @pytest.mark.skipif(not shutil.which("yt-dlp"), reason="yt-dlp not available")
 def test_url_help():
     result = run_script(SCRIPTS / "url.py", "--help")

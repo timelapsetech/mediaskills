@@ -1,8 +1,13 @@
 ---
-description: "SMPTE timecode arithmetic with drop-frame and non-drop-frame support — convert between timecode and seconds, add/subtract offsets, retime between frame rates, convert DF↔NDF, and infer format from strings or ffprobe/MediaInfo metadata. Use when edit decisions are expressed as HH:MM:SS:FF or HH:MM:SS;FF or when aligning clips at NTSC rates."
-license: "MIT"
-metadata: {"mediaskills-category":"timecode","mediaskills-binaries":"ffprobe"}
+name: timecode
+description: SMPTE timecode arithmetic with drop-frame and non-drop-frame support — convert between timecode and seconds, add/subtract offsets, retime between frame rates, convert DF↔NDF, and infer format from strings or ffprobe/MediaInfo metadata. Use when edit decisions are expressed as HH:MM:SS:FF or HH:MM:SS;FF or when aligning clips at NTSC rates.
+license: MIT
+compatibility: Requires Python 3.11+. Scripts use the `timecode` PyPI package (eoyilmaz/timecode). `extract.py` also needs ffprobe on PATH. Run scripts via `uv run`.
+metadata:
+  mediaskills-category: timecode
+  mediaskills-binaries: ffprobe
 ---
+
 # Timecode
 
 Frame-accurate SMPTE timecode math using the [eoyilmaz/timecode](https://github.com/eoyilmaz/timecode) library. Supports **drop-frame (DF)** and **non-drop-frame (NDF)** counting, DF↔NDF conversion, cross-fps retiming, and format detection from delimiters and metadata.

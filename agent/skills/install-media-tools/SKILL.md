@@ -1,8 +1,13 @@
 ---
-description: "Detect, verify, and install media processing binaries (ffmpeg, ImageMagick, exiftool, tesseract, yt-dlp, uv) on macOS and Linux. Use before other mediaskills when doctor reports missing tools, when ffprobe/ffmpeg is not found, or when setting up a fresh dev machine or CI runner."
-license: "MIT"
-metadata: {"mediaskills-category":"setup","mediaskills-binaries":"ffmpeg ffprobe imagemagick convert exiftool tesseract yt-dlp uv"}
+name: install-media-tools
+description: Detect, verify, and install media processing binaries (ffmpeg, ImageMagick, exiftool, tesseract, yt-dlp, uv) on macOS and Linux. Use before other mediaskills when doctor reports missing tools, when ffprobe/ffmpeg is not found, or when setting up a fresh dev machine or CI runner.
+license: MIT
+compatibility: Bash scripts only — no uv required. Uses python3 for JSON output (stdlib). install.sh is plan-only by default; pass --yes to apply brew/apt. It does not pipe remote installers into a shell or prompt for sudo.
+metadata:
+  mediaskills-category: setup
+  mediaskills-binaries: ffmpeg ffprobe imagemagick convert exiftool tesseract yt-dlp uv
 ---
+
 # Install media tools
 
 Bootstrap the **system binaries** other mediaskills depend on. These scripts run in plain bash so they work **before** `uv` is installed.

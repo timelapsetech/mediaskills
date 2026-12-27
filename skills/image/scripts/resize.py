@@ -17,6 +17,7 @@ from _mediaskills_common import (
     require_cmd,
     resolve_output,
     run,
+    safe_imagemagick_path,
     validate_input_path,
 )
 
@@ -47,7 +48,16 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     size = f"{args.width}x{args.height or ''}"
     require_cmd("convert", op)
-    run(["convert", str(path), "-resize", size, str(out)], op)
+    run(
+        [
+            "convert",
+            safe_imagemagick_path(path, op),
+            "-resize",
+            size,
+            safe_imagemagick_path(out, op),
+        ],
+        op,
+    )
     emit_success(op, {"output_path": str(out)}, [str(out)])
 
 

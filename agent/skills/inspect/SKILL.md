@@ -1,8 +1,13 @@
 ---
-description: "Probe, describe, compare, and batch-inspect video, audio, and image files using ffprobe. Use when you need metadata (duration, resolution, codecs, size), want to compare two files before/after processing, or need structured probe data to answer questions about a media file without modifying it."
-license: "MIT"
-metadata: {"mediaskills-category":"inspect","mediaskills-binaries":"ffprobe"}
+name: inspect
+description: Probe, describe, compare, and batch-inspect video, audio, and image files using ffprobe. Use when you need metadata (duration, resolution, codecs, size), want to compare two files before/after processing, or need structured probe data to answer questions about a media file without modifying it.
+license: MIT
+compatibility: Requires ffprobe on PATH. Scripts are Python 3.11+, run via `uv run` (no separate install step).
+metadata:
+  mediaskills-category: inspect
+  mediaskills-binaries: ffprobe
 ---
+
 # Inspect
 
 Read-only media inspection. Use this skill when you need **metadata without changing files**.

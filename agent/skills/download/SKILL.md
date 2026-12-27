@@ -1,8 +1,13 @@
 ---
-description: "Download video and audio from URLs using yt-dlp. Use when you need to fetch media from YouTube, Vimeo, or other supported sites before local processing with inspect, audio, or video-transformation skills."
-license: "MIT"
-metadata: {"mediaskills-category":"acquire","mediaskills-binaries":"yt-dlp"}
+name: download
+description: Download video and audio from URLs using yt-dlp. Use when you need to fetch media from YouTube, Vimeo, or other supported sites before local processing with inspect, audio, or video-transformation skills.
+license: MIT
+compatibility: Requires yt-dlp on PATH. Scripts are Python 3.11+, run via `uv run`. Network access required.
+metadata:
+  mediaskills-category: acquire
+  mediaskills-binaries: yt-dlp
 ---
+
 # Download
 
 Fetch remote media with yt-dlp. Use this skill when you have a **URL** and need a **local file** for downstream processing.

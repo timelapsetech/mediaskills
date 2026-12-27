@@ -1,8 +1,13 @@
 ---
-description: "Detect hard cuts (shot boundaries) in video via ffmpeg scene detection and extract midpoint stills per shot. Use when the unit of analysis is a shot — cataloging cuts, QC, or feeding shot-level frames to vision/OCR — not TV program structure or commercial breaks."
-license: "MIT"
-metadata: {"mediaskills-category":"video","mediaskills-binaries":"ffmpeg, ffprobe"}
+name: shots
+description: Detect hard cuts (shot boundaries) in video via ffmpeg scene detection and extract midpoint stills per shot. Use when the unit of analysis is a shot — cataloging cuts, QC, or feeding shot-level frames to vision/OCR — not TV program structure or commercial breaks.
+license: MIT
+compatibility: Requires ffmpeg and ffprobe on PATH. Scripts are Python 3.11+, run via `uv run` (no separate install step).
+metadata:
+  mediaskills-category: video
+  mediaskills-binaries: ffmpeg, ffprobe
 ---
+
 # Shots
 
 Detect hard cuts (shot boundaries) in video and extract a representative still from the middle of each shot.

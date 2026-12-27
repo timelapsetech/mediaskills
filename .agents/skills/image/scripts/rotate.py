@@ -17,6 +17,7 @@ from _mediaskills_common import (
     require_cmd,
     resolve_output,
     run,
+    safe_imagemagick_path,
     validate_input_path,
 )
 
@@ -45,7 +46,16 @@ def main() -> None:
     out = resolve_output(str(path), "_rot.png", args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     require_cmd("convert", op)
-    run(["convert", str(path), "-rotate", str(args.degrees), str(out)], op)
+    run(
+        [
+            "convert",
+            safe_imagemagick_path(path, op),
+            "-rotate",
+            str(args.degrees),
+            safe_imagemagick_path(out, op),
+        ],
+        op,
+    )
     emit_success(op, {"output_path": str(out)}, [str(out)])
 
 

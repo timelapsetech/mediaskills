@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#   "pillow>=10.0.0",
+#   "pillow==13.0.0",
 # ]
 # ///
 

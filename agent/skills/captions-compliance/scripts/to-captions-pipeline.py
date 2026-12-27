@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#   "faster-whisper>=1.0.3",
+#   "faster-whisper==1.2.1",
 # ]
 # ///
 
@@ -25,6 +25,7 @@ from _mediaskills_common import (
     require_cmd,
     resolve_output,
     validate_input_path,
+    validate_whisper_model,
 )
 
 OP = "caption.to_captions_pipeline"
@@ -41,6 +42,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--model",
         default="tiny",
         help="Whisper model size (default: tiny)",
+    )
+    parser.add_argument(
+        "--allow-custom-model",
+        action="store_true",
+        help="Allow non-allowlisted HuggingFace model IDs or local model paths",
     )
     return parser
 
@@ -88,11 +94,11 @@ def segments_to_srt(segments) -> str:
 
 def main() -> None:
     args = build_parser().parse_args()
+    model_size = validate_whisper_model(args.model, OP, allow_custom=args.allow_custom_model)
     path = validate_input_path(args.input, OP)
     require_cmd("ffmpeg", OP)
     out_srt = resolve_output(str(path), "_captions.srt", args.output)
     out_srt.parent.mkdir(parents=True, exist_ok=True)
-    model_size = args.model
 
     try:
         emit_progress("extracting audio", 10)

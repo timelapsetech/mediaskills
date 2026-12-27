@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["timecode>=1.5.1"]
+# dependencies = ["timecode==1.5.1"]
 # ///
 
 """Build a forced-narrative (burned-in dialogue) report from OCR on-screen text JSON."""

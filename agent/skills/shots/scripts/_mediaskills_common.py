@@ -13,11 +13,51 @@ from datetime import datetime
 from pathlib import Path
 from shutil import which
 from typing import Any
+from urllib.parse import urlparse
 
 EXIT_OK = 0
 EXIT_BAD_ARGS = 1
 EXIT_MISSING_DEP = 2
 EXIT_PROCESSING = 3
+
+ALLOWED_WHISPER_MODELS = frozenset(
+    {
+        "tiny",
+        "tiny.en",
+        "base",
+        "base.en",
+        "small",
+        "small.en",
+        "medium",
+        "medium.en",
+        "large-v1",
+        "large-v2",
+        "large-v3",
+        "distil-small.en",
+        "distil-medium.en",
+        "distil-large-v2",
+        "distil-large-v3",
+        "turbo",
+        "large-v3-turbo",
+    }
+)
+
+ALLOWED_IMAGE_FORMATS = frozenset(
+    {
+        "avif",
+        "bmp",
+        "gif",
+        "heic",
+        "heif",
+        "ico",
+        "jpeg",
+        "jpg",
+        "png",
+        "tif",
+        "tiff",
+        "webp",
+    }
+)
 
 
 def emit_success(op: str, data: dict[str, Any], outputs: list[str] | None = None) -> None:
@@ -322,6 +362,64 @@ def validate_input_path(path: str, op: str) -> Path:
     if not p.is_file():
         emit_error(op, f"Input file not found: {path}", code=EXIT_BAD_ARGS)
     return p
+
+
+def validate_media_url(raw_url: str, op: str) -> str:
+    url = raw_url.strip()
+    if not url:
+        emit_error(op, "URL is required", code=EXIT_BAD_ARGS)
+    if url.startswith("-"):
+        emit_error(op, "URL must not start with '-'", code=EXIT_BAD_ARGS)
+    if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in url):
+        emit_error(op, "URL must not contain whitespace or control characters", code=EXIT_BAD_ARGS)
+    parsed = urlparse(url)
+    if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+        emit_error(
+            op,
+            f"Only http:// and https:// URLs with a host are allowed (got scheme {parsed.scheme!r})",
+            code=EXIT_BAD_ARGS,
+        )
+    return url
+
+
+def validate_whisper_model(model: str, op: str, *, allow_custom: bool = False) -> str:
+    cleaned = model.strip()
+    if not cleaned:
+        emit_error(op, "Whisper model name is required", code=EXIT_BAD_ARGS)
+    if cleaned.startswith("-"):
+        emit_error(op, "Whisper model name must not start with '-'", code=EXIT_BAD_ARGS)
+    if not allow_custom and cleaned not in ALLOWED_WHISPER_MODELS:
+        allowed = ", ".join(sorted(ALLOWED_WHISPER_MODELS))
+        emit_error(
+            op,
+            f"Model {cleaned!r} is not in the official Whisper allowlist ({allowed}). "
+            "Pass --allow-custom-model only if you explicitly trust a custom repo or local path.",
+            code=EXIT_BAD_ARGS,
+        )
+    return cleaned
+
+
+def validate_image_format(fmt: str, op: str) -> str:
+    cleaned = fmt.strip().lstrip(".").lower()
+    if cleaned not in ALLOWED_IMAGE_FORMATS:
+        allowed = ", ".join(sorted(ALLOWED_IMAGE_FORMATS))
+        emit_error(
+            op,
+            f"Unsupported image format {fmt!r}. Allowed formats: {allowed}",
+            code=EXIT_BAD_ARGS,
+        )
+    return cleaned
+
+
+def safe_imagemagick_path(path: Path, op: str) -> str:
+    resolved = path.resolve()
+    if ":" in resolved.name:
+        emit_error(
+            op,
+            f"Refusing filename containing ':' for ImageMagick safety: {resolved.name!r}",
+            code=EXIT_BAD_ARGS,
+        )
+    return str(resolved)
 
 
 def main_wrapper(main_fn: Any) -> None:

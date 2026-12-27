@@ -1,8 +1,13 @@
 ---
-description: "Transcribe speech to timed captions with faster-whisper, detect spoken language, and build SRT/VTT from text or segments. Use when you need automatic captions from audio/video, language detection before transcription, or subtitle files from transcript JSON."
-license: "MIT"
-metadata: {"mediaskills-category":"captions","mediaskills-binaries":"ffmpeg"}
+name: speech-captions
+description: Transcribe speech to timed captions with faster-whisper, detect spoken language, and build SRT/VTT from text or segments. Use when you need automatic captions from audio/video, language detection before transcription, or subtitle files from transcript JSON.
+license: MIT
+compatibility: Requires ffmpeg on PATH. Transcription scripts need Python 3.11+ with faster-whisper (installed automatically via `uv run`). CPU-friendly `tiny` model is the default.
+metadata:
+  mediaskills-category: captions
+  mediaskills-binaries: ffmpeg
 ---
+
 # Speech Captions
 
 Automatic speech-to-text and caption file generation. Use this skill when you need **spoken content turned into subtitles** — not when muxing or burning captions (see `subtitles`).

@@ -1,8 +1,13 @@
 ---
-description: "TV program segmentation — detect fade-aware black+silent break separators, preserve frame-accurate fade anchors, label content segments, and generate validated thumbnail-led broadcast segment PDF reports. Use when finding commercial breaks, naming episodes/parts, mapping broadcast master structure, or delivering a visual segment report — not hard cuts inside content."
-license: "MIT"
-metadata: {"mediaskills-category":"video","mediaskills-binaries":"ffmpeg, ffprobe, tesseract"}
+name: program-master
+description: TV program segmentation — detect fade-aware black+silent break separators, preserve frame-accurate fade anchors, label content segments, and generate validated thumbnail-led broadcast segment PDF reports. Use when finding commercial breaks, naming episodes/parts, mapping broadcast master structure, or delivering a visual segment report — not hard cuts inside content.
+license: MIT
+compatibility: Requires Python 3.11+, uv, ffmpeg, and ffprobe on PATH. Tesseract is governed by the selected OCR policy. Scripts use exact pinned PEP 723 dependencies via `uv run`.
+metadata:
+  mediaskills-category: video
+  mediaskills-binaries: ffmpeg, ffprobe, tesseract
 ---
+
 # Program Master
 
 Build a full-coverage broadcast-master structure report from black+silent separators. The canonical workflow produces a labeled manifest, Markdown, structured JSON, a thumbnail-led PDF, and a machine-readable QC result in one run.

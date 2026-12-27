@@ -1,8 +1,13 @@
 ---
-description: "Generate exhaustive, literal, frame-accurate forced-narrative reports from video masters containing burned-in dialogue subtitles. Use when a user requests a forced-narrative inventory, burned-in subtitle report, exact on-screen dialogue transcription, or start/end SMPTE timecodes for every subtitle, especially when embedded tmcd timecode, multiple program passes, textless duplicates, and exclusive frame boundaries must be handled consistently."
-license: "MIT"
-metadata: {"mediaskills-category":"vision","mediaskills-binaries":"ffmpeg, ffprobe, tesseract"}
+name: forced-narrative-exact
+description: Generate exhaustive, literal, frame-accurate forced-narrative reports from video masters containing burned-in dialogue subtitles. Use when a user requests a forced-narrative inventory, burned-in subtitle report, exact on-screen dialogue transcription, or start/end SMPTE timecodes for every subtitle, especially when embedded tmcd timecode, multiple program passes, textless duplicates, and exclusive frame boundaries must be handled consistently.
+license: MIT
+compatibility: Requires Python 3.11+, uv, ffmpeg, ffprobe, and tesseract on PATH. An image-capable agent must approve every cue; scripts only discover candidates and refine frame boundaries. Run scripts via `uv run`.
+metadata:
+  mediaskills-category: vision
+  mediaskills-binaries: ffmpeg, ffprobe, tesseract
 ---
+
 # Forced Narrative Exact
 
 Produce a complete forced-narrative inventory whose text is literal and whose start/end boundaries are source-frame accurate. Use OCR only to discover candidates; the agent must inspect the pictures and approve every cue.

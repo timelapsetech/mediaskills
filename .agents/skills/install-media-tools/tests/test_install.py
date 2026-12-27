@@ -103,6 +103,8 @@ def test_install_plan_is_default_and_safe():
     source = (SCRIPTS / "install.sh").read_text()
     assert "curl -fsSL https://astral.sh/uv/install.sh | sh" not in source
     assert "releases/latest/download/yt-dlp" not in source
+    assert "pip install --user uv\n" not in source
+    assert 'pip install --user "uv==${UV_PIP_VERSION}"' in source
     result = run_bash(SCRIPTS / "install.sh")
     assert result.returncode == 0, result.stderr
     data = parse_json_stdout(result)

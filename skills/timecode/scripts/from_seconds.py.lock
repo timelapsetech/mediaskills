@@ -1,0 +1,12 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[manifest]
+requirements = [{ name = "timecode", specifier = "==1.5.1" }]
+
+[[package]]
+name = "timecode"
+version = "1.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c6/c9/75cd6c30198fade489d35bd628222714543bd646fea7215539f8c392080c/timecode-1.5.1.tar.gz", hash = "sha256:1455d085c1a1bb00fcea2d282867e25f4c8fce11432ed607cb5a16234eb4fa3c", size = 25675, upload-time = "2026-01-27T10:56:18.116Z" }

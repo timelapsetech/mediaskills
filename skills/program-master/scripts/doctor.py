@@ -22,7 +22,7 @@ from _mediaskills_common import emit_error, emit_success
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
 OP = "program_master.doctor"
-EXPECTED_PINS = {"timecode==1.5.1", "reportlab==5.0.0", "pypdf==6.14.2"}
+EXPECTED_PINS = {"timecode==1.5.1", "reportlab==5.2.0", "pypdf==7.4.2"}
 
 
 def command_version(command: str, *args: str) -> str | None:

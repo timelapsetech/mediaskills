@@ -1,8 +1,13 @@
 ---
-description: "Interval-based and shot-level visual analysis — extract frame sequences, guide agent vision analysis of stills, classified on-screen text, and QC-style reports. Use for burned-in subtitles, graphics, title cards, and timecoded text inventories. Does not bundle a vision model; the agent analyzes images with its own capabilities."
-license: "MIT"
-metadata: {"mediaskills-category":"vision","mediaskills-binaries":"ffmpeg,ffprobe"}
+name: vision-analysis
+description: Interval-based and shot-level visual analysis — extract frame sequences, guide agent vision analysis of stills, classified on-screen text, and QC-style reports. Use for burned-in subtitles, graphics, title cards, and timecoded text inventories. Does not bundle a vision model; the agent analyzes images with its own capabilities.
+license: MIT
+compatibility: Requires Python 3.11+, ffmpeg/ffprobe. compile_report.py also needs tesseract. No local vision model or Ollama required — frame image analysis is performed by the agent using the skill. Run scripts via `uv run`.
+metadata:
+  mediaskills-category: vision
+  mediaskills-binaries: ffmpeg,ffprobe
 ---
+
 # Vision Analysis
 
 Interval-based and shot-level visual analysis: frame extraction, **agent-driven** image analysis, and timecoded text reports.

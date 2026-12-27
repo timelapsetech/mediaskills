@@ -1,8 +1,13 @@
 ---
-description: "Extract, convert, trim, concatenate, normalize, fade, resample, and silence-detect audio using ffmpeg. Use when you need to modify audio tracks, change format or sample rate, edit timeline segments, or prepare audio for muxing back onto video."
-license: "MIT"
-metadata: {"mediaskills-category":"audio","mediaskills-binaries":"ffmpeg, ffprobe"}
+name: audio
+description: Extract, convert, trim, concatenate, normalize, fade, resample, and silence-detect audio using ffmpeg. Use when you need to modify audio tracks, change format or sample rate, edit timeline segments, or prepare audio for muxing back onto video.
+license: MIT
+compatibility: Requires ffmpeg and ffprobe on PATH. Scripts are Python 3.11+, run via `uv run` (no separate install step).
+metadata:
+  mediaskills-category: audio
+  mediaskills-binaries: ffmpeg, ffprobe
 ---
+
 # Audio
 
 Audio processing with ffmpeg. Use this skill when you need to **change** audio — not just read metadata (use `inspect` for that).

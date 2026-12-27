@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["Pillow>=10", "pytesseract>=0.3.13"]
+# dependencies = ["pillow==13.0.0", "pytesseract==0.3.13"]
 # ///
 
 """Extract a dense subtitle-band frame scan and OCR candidate index."""
@@ -43,6 +43,29 @@ def clean_ocr(text: str) -> str:
     return "\n".join(line for line in lines if line).strip()
 
 
+def clear_frames_dir(frames_dir: Path, *, is_custom: bool) -> None:
+    resolved = frames_dir.resolve()
+    home = Path.home().resolve()
+    cwd = Path.cwd().resolve()
+    forbidden = {Path("/"), home, cwd, *cwd.parents}
+    if resolved in forbidden or len(resolved.parts) < 3:
+        raise ValueError(f"Refusing to clear unsafe --frames-dir target: {resolved}")
+    if is_custom:
+        unexpected = [
+            entry.name
+            for entry in resolved.iterdir()
+            if not (entry.is_file() and entry.name.startswith("frame_") and entry.suffix == ".jpg")
+        ]
+        if unexpected:
+            raise ValueError(
+                f"Refusing to clear custom --frames-dir containing non-frame files: {unexpected[:5]}"
+            )
+        for entry in resolved.iterdir():
+            entry.unlink()
+        return
+    shutil.rmtree(resolved)
+
+
 def main() -> None:
     args = parse_args()
     for binary in ("ffmpeg", "ffprobe", "tesseract"):
@@ -63,7 +86,7 @@ def main() -> None:
     if (json_path.exists() or frames_dir.exists()) and not args.force:
         raise FileExistsError("Scan output exists; pass --force to replace it")
     if args.force and frames_dir.exists():
-        shutil.rmtree(frames_dir)
+        clear_frames_dir(frames_dir, is_custom=bool(args.frames_dir))
     frames_dir.mkdir(parents=True, exist_ok=True)
     duration = end - start
     filter_text = f"fps={1.0 / args.interval:.12g},crop={crop['width']}:{crop['height']}:{crop['x']}:{crop['y']}"
