@@ -25,8 +25,8 @@
 
 ```bash
 # 1. Install skill into your agent environment
-npx skills add timelapsetech/mediaskills@v0.1.5 --skill install-media-tools
-npx skills add timelapsetech/mediaskills@v0.1.5 --skill inspect
+npx skills add timelapsetech/mediaskills --skill install-media-tools
+npx skills add timelapsetech/mediaskills --skill inspect
 
 # 2. Verify tools
 bash <install-media-tools_skill_directory>/scripts/doctor.sh

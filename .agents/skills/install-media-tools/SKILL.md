@@ -2,7 +2,7 @@
 name: install-media-tools
 description: Detect, verify, and install media processing binaries (ffmpeg, ImageMagick, exiftool, tesseract, yt-dlp, uv) on macOS and Linux. Use before other mediaskills when doctor reports missing tools, when ffprobe/ffmpeg is not found, or when setting up a fresh dev machine or CI runner.
 license: MIT
-compatibility: Bash scripts only — no uv required. Uses python3 for JSON output (stdlib). install.sh may invoke brew or apt with elevated privileges on Linux.
+compatibility: Bash scripts only — no uv required. Uses python3 for JSON output (stdlib). install.sh is plan-only by default; pass --yes to apply brew/apt. It does not pipe remote installers into a shell or prompt for sudo.
 metadata:
   mediaskills-category: setup
   mediaskills-binaries: ffmpeg ffprobe imagemagick convert exiftool tesseract yt-dlp uv
@@ -120,8 +120,15 @@ When `healthy` is `false`, run install or install missing packages manually.
 bash <skill_directory>/scripts/install.sh
 ```
 
-- **macOS** — uses Homebrew: `brew install ffmpeg imagemagick exiftool tesseract yt-dlp uv`
-- **Debian/Ubuntu** — uses `apt-get` (may prompt for sudo): `ffmpeg imagemagick libimage-exiftool-perl tesseract-ocr`, then installs `yt-dlp` and `uv` via official install scripts when missing
+Default is **plan only**: JSON lists missing tools and the commands to install them. Review that plan with the user, then apply:
+
+```bash
+bash <skill_directory>/scripts/install.sh --yes
+```
+
+- **macOS** — `--yes` uses Homebrew: `brew install ffmpeg imagemagick exiftool tesseract yt-dlp uv`
+- **Debian/Ubuntu** — `--yes` uses `apt-get` only as root or with passwordless sudo. Otherwise the plan lists `sudo apt-get …` for a human to run
+- **uv / yt-dlp** — package managers first. The script does not `curl | sh` and does not download unpinned `latest` binaries. If uv is still missing on Linux, it tries `python3 -m pip install --user uv`
 
 Re-run `doctor.sh` after install to confirm.
 
@@ -162,11 +169,9 @@ Optional OCR languages: `brew install tesseract-lang`
 ```bash
 sudo apt-get update
 sudo apt-get install -y ffmpeg imagemagick libimage-exiftool-perl tesseract-ocr
-# yt-dlp (pick one)
 sudo apt-get install -y yt-dlp          # if available in your release
-# or: sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp && sudo chmod a+rx /usr/local/bin/yt-dlp
-# uv
-curl -LsSf https://astral.sh/uv/install.sh | sh
+# uv — review https://docs.astral.sh/uv/getting-started/installation/ then install
+python3 -m pip install --user uv
 ```
 
 ### Fedora / RHEL
@@ -174,7 +179,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```bash
 sudo dnf install -y ffmpeg ImageMagick perl-Image-ExifTool tesseract
 pip install yt-dlp   # or use COPR / static binary
-curl -LsSf https://astral.sh/uv/install.sh | sh
+python3 -m pip install --user uv
 ```
 
 ### Verify versions
@@ -204,7 +209,7 @@ uv --version
 | Script | Purpose |
 | --- | --- |
 | `scripts/doctor.sh` | Health check — lists installed vs missing tools |
-| `scripts/install.sh` | Attempt automated install (brew or apt + yt-dlp/uv bootstrap) |
+| `scripts/install.sh` | Plan missing-tool installs; pass `--yes` to apply brew/apt |
 | `scripts/detect-tools.sh` | List tools currently on PATH |
 | `scripts/which.sh` | Resolve full path for one tool name |
 | `scripts/locate-skill.sh` | Find an installed mediaskills skill directory (`--skill <name>`) |

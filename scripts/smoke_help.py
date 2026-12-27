@@ -14,7 +14,7 @@ BASH_SMOKE: dict[str, list[str] | None] = {
     "doctor.sh": [],
     "detect-tools.sh": [],
     "which.sh": ["--tool", "ffmpeg"],
-    "install.sh": None,
+    "install.sh": ["--help"],
 }
 
 

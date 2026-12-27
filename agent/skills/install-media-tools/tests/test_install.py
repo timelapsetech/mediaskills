@@ -92,14 +92,39 @@ def test_install_syntax():
     assert result.returncode == 0, result.stderr
 
 
-@pytest.mark.skipif(
-    not os.environ.get("MEDIASKILLS_RUN_INSTALL"),
-    reason="Set MEDIASKILLS_RUN_INSTALL=1 to run install.sh smoke test",
-)
-def test_install_smoke():
+def test_install_help():
+    result = run_bash(SCRIPTS / "install.sh", "--help")
+    assert result.returncode == 0, result.stderr
+    assert "Default:" in result.stdout
+    assert "--yes" in result.stdout
+
+
+def test_install_plan_is_default_and_safe():
+    source = (SCRIPTS / "install.sh").read_text()
+    assert "curl -fsSL https://astral.sh/uv/install.sh | sh" not in source
+    assert "releases/latest/download/yt-dlp" not in source
     result = run_bash(SCRIPTS / "install.sh")
     assert result.returncode == 0, result.stderr
     data = parse_json_stdout(result)
     assert data["ok"] is True
     assert data["op"] == "install-media-tools.install"
+    assert data["data"]["mode"] == "plan"
+    assert data["data"]["confirmed"] is False
+    assert "platform" in data["data"]
+    assert isinstance(data["data"]["commands"], list)
+    assert isinstance(data["data"]["missing"], list)
+
+
+@pytest.mark.skipif(
+    not os.environ.get("MEDIASKILLS_RUN_INSTALL"),
+    reason="Set MEDIASKILLS_RUN_INSTALL=1 to run install.sh --yes smoke test",
+)
+def test_install_smoke():
+    result = run_bash(SCRIPTS / "install.sh", "--yes")
+    assert result.returncode == 0, result.stderr
+    data = parse_json_stdout(result)
+    assert data["ok"] is True
+    assert data["op"] == "install-media-tools.install"
+    assert data["data"]["mode"] == "apply"
+    assert data["data"]["confirmed"] is True
     assert "platform" in data["data"]

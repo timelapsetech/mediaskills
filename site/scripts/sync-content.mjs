@@ -286,11 +286,13 @@ function main() {
       pin: `@v${index.version}`,
       repo: "timelapsetech/mediaskills",
       commands: {
-        list: `npx skills add timelapsetech/mediaskills@v${index.version} --list`,
-        all: `npx skills add timelapsetech/mediaskills@v${index.version} --all`,
-        one: `npx skills add timelapsetech/mediaskills@v${index.version} --skill inspect`,
+        list: "npx skills add timelapsetech/mediaskills --list",
+        all: "npx skills add timelapsetech/mediaskills --all",
+        one: "npx skills add timelapsetech/mediaskills --skill inspect",
+        pinOne: `npx skills add timelapsetech/mediaskills@v${index.version} --skill inspect`,
         doctor: "bash <install-media-tools_skill_directory>/scripts/doctor.sh",
         install: "bash <install-media-tools_skill_directory>/scripts/install.sh",
+        installApply: "bash <install-media-tools_skill_directory>/scripts/install.sh --yes",
       },
     },
   };
