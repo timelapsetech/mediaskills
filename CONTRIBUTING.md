@@ -2,9 +2,9 @@
 
 Thank you for helping improve Agent Skills for media processing.
 
-## Local quality gate (no cloud test CI)
+## Quality gate
 
-GitHub Actions only deploys the documentation site. Skill correctness is enforced on your machine via `smoke.sh` and the pre-push hook.
+GitHub Actions runs `./scripts/smoke.sh --full --self-test` on push and pull requests. Run the same gate locally (and via the pre-push hook) before you push.
 
 ```bash
 ./scripts/bootstrap.sh   # first time: uv sync + installs pre-push hook
@@ -29,7 +29,7 @@ Optional flags:
 | `--full` | `--help` smoke on every CLI script (`scripts/smoke_help.py`) |
 | `--self-test` | program-master / forced-narrative-exact golden self-tests |
 | `--whisper` | `MEDIASKILLS_RUN_WHISPER=1` speech-captions integration tests |
-| `--install` | Runs `install-media-tools` `install.sh` (may invoke brew/apt) |
+| `--install` | Runs `install-media-tools` `install.sh` in plan-only mode (no package changes) |
 
 Fast inner loop while editing:
 

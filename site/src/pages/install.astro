@@ -19,7 +19,7 @@ const { install } = catalog;
       </nav>
       <h1>Install for agents</h1>
       <p class="lead">
-        mediaskills follows the <a href="https://agentskills.io/specification">Agent Skills spec</a>. Install per-skill or all at once — pin <code>{install.pin}</code> for reproducible environments.
+        mediaskills follows the <a href="https://agentskills.io/specification">Agent Skills spec</a> and is listed on <a href={SITE.skillsSh}>skills.sh</a>. Install per-skill or all at once. Pin <code>{install.pin}</code> for reproducible environments.
       </p>
     </div>
   </div>
@@ -42,10 +42,13 @@ const { install } = catalog;
 
       <h2>Install everything</h2>
       <pre class="code-block"><code>{install.commands.all}</code></pre>
+      <p>Pin a release when you need a frozen skill tree:</p>
+      <pre class="code-block"><code>{install.commands.pinOne}</code></pre>
 
       <h2>System dependencies</h2>
-      <p>Most skills need <strong>ffmpeg</strong> and <strong>ffprobe</strong>. The <code>install-media-tools</code> skill detects and installs missing binaries on macOS and Debian/Ubuntu.</p>
+      <p>Most skills need <strong>ffmpeg</strong> and <strong>ffprobe</strong>. The <code>install-media-tools</code> skill detects missing binaries. <code>install.sh</code> prints the install plan; pass <code>--yes</code> only after you review it.</p>
       <pre class="code-block"><code>{install.commands.install}</code></pre>
+      <pre class="code-block"><code>{install.commands.installApply}</code></pre>
       <p>
         <code>&lt;skill_directory&gt;</code> in commands is a placeholder — never pass those angle brackets to the shell.
         Use the folder that contains that skill’s <code>SKILL.md</code>, a sibling of a skill you already ran, or

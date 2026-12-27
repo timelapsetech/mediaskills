@@ -2,45 +2,54 @@
 
 Open-source [Agent Skills](https://agentskills.io) for media processing — portable instructions and scripts that help AI agents work with video, audio, images, captions, and broadcast formats.
 
+[![skills.sh](https://skills.sh/b/timelapsetech/mediaskills)](https://skills.sh/timelapsetech/mediaskills)
+[![CI](https://github.com/timelapsetech/mediaskills/actions/workflows/ci.yml/badge.svg)](https://github.com/timelapsetech/mediaskills/actions/workflows/ci.yml)
 [![Skills](https://img.shields.io/badge/skills-14-blue)](skills/index.json)
 [![Tests](https://img.shields.io/badge/tests-213%2B-green)](./scripts/smoke.sh)
 [![Spec](https://img.shields.io/badge/agentskills.io-compliant-purple)](https://agentskills.io/specification)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Repository:** [timelapsetech/mediaskills](https://github.com/timelapsetech/mediaskills)  
-**Home (site):** [mediaskills.ai](https://mediaskills.ai)
+**Home (site):** [mediaskills.ai](https://mediaskills.ai)  
+**skills.sh:** [timelapsetech/mediaskills](https://skills.sh/timelapsetech/mediaskills)
 
 ## Quick start (agents)
 
 Read [AGENTS.md](AGENTS.md) for skill routing. Machine-readable catalog: [skills/index.json](skills/index.json).
 
 ```bash
-npx skills add timelapsetech/mediaskills@v0.1.5 --skill install-media-tools
-npx skills add timelapsetech/mediaskills@v0.1.5 --skill inspect
+npx skills add timelapsetech/mediaskills --skill install-media-tools
+npx skills add timelapsetech/mediaskills --skill inspect
 bash <install-media-tools_skill_directory>/scripts/doctor.sh
 ```
+
+Listed on [skills.sh](https://skills.sh/timelapsetech/mediaskills). Pin `@v0.1.6` when you need a reproducible install.
 
 ## Install
 
 ```bash
 # List available skills
-npx skills add timelapsetech/mediaskills@v0.1.5 --list
+npx skills add timelapsetech/mediaskills --list
 
-# Install all skills (pin @v0.1.5 for reproducibility)
-npx skills add timelapsetech/mediaskills@v0.1.5 --all
+# Install all skills
+npx skills add timelapsetech/mediaskills --all
 
 # Install one skill
-npx skills add timelapsetech/mediaskills@v0.1.5 --skill inspect
+npx skills add timelapsetech/mediaskills --skill inspect
+
+# Pin a release for reproducible environments
+npx skills add timelapsetech/mediaskills@v0.1.6 --skill inspect
 
 # Install globally
-npx skills add timelapsetech/mediaskills@v0.1.5 -g --skill audio
+npx skills add timelapsetech/mediaskills -g --skill audio
 ```
 
 ## System dependencies
 
 ```bash
 bash <install-media-tools_skill_directory>/scripts/doctor.sh
-bash <install-media-tools_skill_directory>/scripts/install.sh   # macOS (brew) or Debian/Ubuntu (apt)
+bash <install-media-tools_skill_directory>/scripts/install.sh          # plan only: prints commands
+bash <install-media-tools_skill_directory>/scripts/install.sh --yes    # apply brew/apt after review
 ```
 
 Python scripts use [uv](https://docs.astral.sh/uv/) (`uv run <skill_directory>/scripts/foo.py`) with PEP 723 inline dependencies. Replace `<skill_directory>` with a real absolute path (never pass that placeholder to the shell). If you already ran another mediaskills script, this skill is a sibling folder; otherwise search `$HOME/.agents/skills/<name>` or the path where `SKILL.md` was loaded.
@@ -101,7 +110,7 @@ Full spec: [docs/SCRIPT_CONTRACT.md](docs/SCRIPT_CONTRACT.md).
 
 ## Development
 
-Quality is enforced **locally** (no GitHub Actions for tests — Actions only deploys the [doc site](site/)).
+GitHub Actions runs `./scripts/smoke.sh --full --self-test` on push and pull requests. The same gate still runs locally (and on `git push` via the pre-push hook). Actions also deploys the [doc site](site/).
 
 ```bash
 ./scripts/bootstrap.sh             # uv sync + installs pre-push smoke hook

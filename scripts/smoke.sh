@@ -19,12 +19,12 @@ for arg in "$@"; do
 Usage: ./scripts/smoke.sh [--full] [--whisper] [--install] [--self-test]
 
 Local publish validation gate (run from repo root).
-Quality is enforced locally — GitHub Actions only deploys the doc site.
+GitHub Actions runs this same gate on push and pull requests.
 
   (default)    doctor + check.sh (validate, sync, pytest)
   --full       also run --help smoke on every CLI script
   --whisper    also run speech-captions Whisper integration tests
-  --install    also run install-media-tools install.sh (may invoke brew/apt)
+  --install    also run install-media-tools install.sh in plan-only mode
   --self-test  also run program-master (and forced-narrative if present) golden self-tests
 
 First time: ./scripts/bootstrap.sh

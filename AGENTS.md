@@ -3,7 +3,7 @@
 Start here when choosing a mediaskills skill. Install with:
 
 ```bash
-npx skills add timelapsetech/mediaskills@v0.1.5 --skill <name>
+npx skills add timelapsetech/mediaskills --skill <name>
 ```
 
 Machine-readable catalog: [`skills/index.json`](skills/index.json). Regenerate with `python scripts/list_ops.py --write`.

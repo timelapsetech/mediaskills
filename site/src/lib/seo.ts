@@ -5,6 +5,7 @@ export const SITE = {
     "Open-source Agent Skills for video, audio, captions, timecode, and broadcast workflows. Search 14 skills, 90+ operations, and end-to-end cookbooks for AI agents.",
   url: "https://mediaskills.ai",
   repo: "https://github.com/timelapsetech/mediaskills",
+  skillsSh: "https://skills.sh/timelapsetech/mediaskills",
   twitter: "@timelapsetech",
   ogImage: "/og-image.svg",
   sponsor: {

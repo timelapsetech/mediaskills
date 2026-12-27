@@ -1,5 +1,5 @@
 {
-  "version": "0.1.5",
+  "version": "0.1.6",
   "repository": "https://github.com/timelapsetech/mediaskills",
   "spec": "https://agentskills.io/specification",
   "skill_count": 14,
@@ -445,7 +445,7 @@
       "name": "install-media-tools",
       "description": "Detect, verify, and install media processing binaries (ffmpeg, ImageMagick, exiftool, tesseract, yt-dlp, uv) on macOS and Linux. Use before other mediaskills when doctor reports missing tools, when ffprobe/ffmpeg is not found, or when setting up a fresh dev machine or CI runner.",
       "license": "MIT",
-      "compatibility": "Bash scripts only \u2014 no uv required. Uses python3 for JSON output (stdlib). install.sh may invoke brew or apt with elevated privileges on Linux.",
+      "compatibility": "Bash scripts only \u2014 no uv required. Uses python3 for JSON output (stdlib). install.sh is plan-only by default; pass --yes to apply brew/apt. It does not pipe remote installers into a shell or prompt for sudo.",
       "metadata": {
         "mediaskills-category": "setup"
       },

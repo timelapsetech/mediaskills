@@ -1,0 +1,36 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Setup",
+      "description": "Detect and install ffmpeg and the other media binaries these skills need.",
+      "skills": ["install-media-tools"]
+    },
+    {
+      "title": "Inspect",
+      "description": "Read-only ffprobe metadata before any transform.",
+      "skills": ["inspect"]
+    },
+    {
+      "title": "Transform",
+      "description": "Edit audio, stills, and video, including downloads that feed local processing.",
+      "skills": ["audio", "image", "video-transformation", "download"]
+    },
+    {
+      "title": "Timecode",
+      "description": "SMPTE drop-frame and non-drop-frame arithmetic.",
+      "skills": ["timecode"]
+    },
+    {
+      "title": "Captions",
+      "description": "Speech-to-text, subtitle files, and broadcast caption compliance.",
+      "skills": ["speech-captions", "subtitles", "captions-compliance"]
+    },
+    {
+      "title": "Vision",
+      "description": "Shot detection, program segmentation, burned-in text, and frame analysis.",
+      "skills": ["shots", "program-master", "forced-narrative-exact", "vision-analysis"]
+    }
+  ]
+}

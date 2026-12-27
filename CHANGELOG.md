@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.6] - 2026-12-27
+
+### Added
+
+- `skills.sh.json` groupings for the [skills.sh](https://skills.sh/timelapsetech/mediaskills) repository page
+- GitHub Actions CI workflow that runs `./scripts/smoke.sh --full --self-test`
+- Dependabot updates for GitHub Actions, npm (`site/`), and uv
+
+### Changed
+
+- README and site install commands default to unpinned `npx skills add timelapsetech/mediaskills`; `@v0.1.6` is the pin for reproducible installs
+- README links the skills.sh listing and install-count badge
+- `install-media-tools` `install.sh` is plan-only by default; pass `--yes` to apply brew/apt. It no longer pipes remote installers into a shell, downloads unpinned `latest` binaries, or prompts for sudo
+
 ## [0.1.5] - 2026-08-15
 
 ### Changed
@@ -78,6 +92,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versioning foll
 - Agent routing: `AGENTS.md`, `docs/workflows/`, `docs/SCRIPT_CONTRACT.md`
 - Local validation: `scripts/check.sh`, `scripts/smoke.sh`, `scripts/smoke_help.py`
 
+[0.1.6]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.6
 [0.1.5]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.5
 [0.1.4]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.4
 [0.1.3]: https://github.com/timelapsetech/mediaskills/releases/tag/v0.1.3
