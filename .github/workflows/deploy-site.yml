@@ -52,13 +52,13 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
 
       - name: Retry deploy (transient Pages failures)
         if: steps.deployment.outcome == 'failure'
         id: deployment_retry
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Fail if deploy did not succeed
         if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
